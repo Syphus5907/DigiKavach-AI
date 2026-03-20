@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "DigiKavach AI"
+version = "1.0.0"
+id = "artifacts/digikavach"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22524
+
+[services.development]
+run = "pnpm --filter @workspace/digikavach run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/digikavach", "run", "build" ]
+publicDir = "artifacts/digikavach/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22524"
+BASE_PATH = "/"

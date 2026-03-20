@@ -1,15 +1,22 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: DigiKavach AI API specification by SyphusLabs
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: scan
+    description: Threat scanning operations
+  - name: history
+    description: Scan history operations
+  - name: stats
+    description: Dashboard statistics
+  - name: feed
+    description: Live threat feed
 paths:
   /healthz:
     get:
@@ -24,6 +31,107 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /scan:
+    post:
+      operationId: analyzeThreat
+      tags: [scan]
+      summary: Analyze a URL, message, or OCR text for threats
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ScanRequest"
+      responses:
+        "200":
+          description: Scan result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScanResult"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /history:
+    get:
+      operationId: getScanHistory
+      tags: [history]
+      summary: Get scan history
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        "200":
+          description: Scan history list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HistoryResponse"
+
+  /history/{id}:
+    delete:
+      operationId: deleteScanRecord
+      tags: [history]
+      summary: Delete a scan record
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResponse"
+
+  /stats:
+    get:
+      operationId: getDashboardStats
+      tags: [stats]
+      summary: Get dashboard statistics
+      responses:
+        "200":
+          description: Dashboard stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /feed:
+    get:
+      operationId: getLiveThreatFeed
+      tags: [feed]
+      summary: Get live threat feed
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+      responses:
+        "200":
+          description: Live threat feed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ThreatFeedResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +142,235 @@ components:
       required:
         - status
 
+    ScanRequest:
+      type: object
+      properties:
+        type:
+          type: string
+          enum: [url, message, ocr]
+        content:
+          type: string
+        demoMode:
+          type: boolean
+          default: false
+      required:
+        - type
+        - content
+
+    RedFlag:
+      type: object
+      properties:
+        flag:
+          type: string
+        severity:
+          type: string
+          enum: [low, medium, high, critical]
+      required:
+        - flag
+        - severity
+
+    PipelineStep:
+      type: object
+      properties:
+        name:
+          type: string
+        status:
+          type: string
+          enum: [safe, warning, danger, info]
+        detail:
+          type: string
+        score:
+          type: number
+      required:
+        - name
+        - status
+        - detail
+        - score
+
+    ScamSimulation:
+      type: object
+      properties:
+        dataTheftRisk:
+          type: string
+        accountCompromiseRisk:
+          type: string
+        financialLossRisk:
+          type: string
+        likelyOutcome:
+          type: string
+      required:
+        - dataTheftRisk
+        - accountCompromiseRisk
+        - financialLossRisk
+        - likelyOutcome
+
+    ScanResult:
+      type: object
+      properties:
+        id:
+          type: integer
+        inputType:
+          type: string
+        content:
+          type: string
+        riskScore:
+          type: number
+        trustScore:
+          type: number
+        threatLevel:
+          type: string
+          enum: [safe, suspicious, phishing, scam, critical]
+        scamCategory:
+          type: string
+        confidence:
+          type: number
+        redFlags:
+          type: array
+          items:
+            $ref: "#/components/schemas/RedFlag"
+        aiExplanation:
+          type: string
+        simpleExplanation:
+          type: string
+        safetyRecommendation:
+          type: string
+        safeAlternative:
+          type: string
+          nullable: true
+        analysisTime:
+          type: number
+        timestamp:
+          type: string
+          format: date-time
+        pipeline:
+          type: array
+          items:
+            $ref: "#/components/schemas/PipelineStep"
+        reasoningTree:
+          type: array
+          items:
+            type: string
+        scamSimulation:
+          $ref: "#/components/schemas/ScamSimulation"
+          nullable: true
+        googleSafeBrowsingResult:
+          type: string
+          nullable: true
+      required:
+        - id
+        - inputType
+        - content
+        - riskScore
+        - trustScore
+        - threatLevel
+        - scamCategory
+        - confidence
+        - redFlags
+        - aiExplanation
+        - simpleExplanation
+        - safetyRecommendation
+        - analysisTime
+        - timestamp
+        - pipeline
+        - reasoningTree
+
+    HistoryResponse:
+      type: object
+      properties:
+        records:
+          type: array
+          items:
+            $ref: "#/components/schemas/ScanResult"
+        total:
+          type: integer
+      required:
+        - records
+        - total
+
+    DeleteResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+      required:
+        - success
+        - message
+
+    DashboardStats:
+      type: object
+      properties:
+        totalScans:
+          type: integer
+        threatsDetected:
+          type: integer
+        safeCount:
+          type: integer
+        maliciousCount:
+          type: integer
+        phishingCount:
+          type: integer
+        scamCount:
+          type: integer
+        criticalCount:
+          type: integer
+        avgRiskScore:
+          type: number
+      required:
+        - totalScans
+        - threatsDetected
+        - safeCount
+        - maliciousCount
+        - phishingCount
+        - scamCount
+        - criticalCount
+        - avgRiskScore
+
+    ThreatFeedItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        content:
+          type: string
+        threatLevel:
+          type: string
+        scamCategory:
+          type: string
+        riskScore:
+          type: number
+        timestamp:
+          type: string
+          format: date-time
+        inputType:
+          type: string
+      required:
+        - id
+        - content
+        - threatLevel
+        - scamCategory
+        - riskScore
+        - timestamp
+        - inputType
+
+    ThreatFeedResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/ThreatFeedItem"
+      required:
+        - items
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+      required:
+        - error
+        - message

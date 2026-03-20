@@ -1,0 +1,281 @@
+Build a complete production-quality web app called:
+
+"DigiKavach AI – Intelligent Digital Armor Against Cyber Threats"
+
+This is a global cybersecurity platform that detects phishing links, scam messages, fake login pages, and malicious content using a hybrid AI + heuristic detection system.
+
+IMPORTANT:
+This must NOT look like a basic student project.
+It must look like a real cybersecurity SaaS product with a clean, modern, professional UI.
+
+---------------------------------------
+CORE FUNCTIONALITY
+---------------------------------------
+
+The app must support 3 input types:
+
+1. URL Input
+2. Message Input (SMS / WhatsApp / Email)
+3. Screenshot Upload (OCR)
+
+On clicking Analyze, the system must return:
+
+- Risk Score (0–100)
+- Trust Score (0–100)
+- Threat Type (Safe / Suspicious / Phishing / Scam / Critical)
+- Scam Category (Phishing, Fake Banking, Fake KYC, Job Scam, Delivery Scam, etc.)
+- Confidence Score (%)
+- Red Flags
+- AI Security Explanation
+- Simple Explanation (non-technical)
+- Safety Recommendation
+- Analysis Time
+- Timestamp
+- Save to History
+
+---------------------------------------
+REAL THREAT DETECTION (CRITICAL)
+---------------------------------------
+
+The system must NOT rely on small keyword lists only.
+
+Use a hybrid detection system:
+
+A. URL Analysis
+- suspicious TLDs (.tk, .xyz, .gq, .ml, .cf, etc.)
+- missing HTTPS
+- excessive subdomains
+- domain entropy / unusual patterns
+- suspicious URL paths (verify, login, secure, update, otp, kyc)
+- brand impersonation detection
+- whitelist trusted domains (google.com, amazon.in, etc.)
+
+B. Message Analysis
+Use large phrase-based detection:
+
+Detect:
+- urgency language (urgent, now, immediately)
+- fear tactics (blocked, suspended, locked)
+- credential requests (otp, pin, password)
+- financial pressure (pay now, refund, reward)
+- scam patterns (job, delivery, banking, lottery)
+
+Use weighted scoring + pattern grouping.
+
+C. AI Layer
+Use:
+- Hugging Face API OR
+- lightweight classification OR
+- embedding similarity
+
+Classify messages into:
+- phishing
+- fake banking alert
+- fake login
+- job scam
+- delivery scam
+- safe
+
+D. Threat Intelligence
+Integrate:
+- Google Safe Browsing API (mandatory)
+- fallback if API fails
+
+E. Final Scoring
+Combine:
+- heuristics
+- message patterns
+- threat intelligence
+
+---------------------------------------
+OCR FEATURE (SCREENSHOT ANALYSIS)
+---------------------------------------
+
+User can upload image (jpg/png).
+
+System must:
+- extract text using OCR (pytesseract or similar)
+- display extracted text
+- allow editing
+- analyze extracted text
+
+If OCR fails:
+show message and allow manual correction.
+
+---------------------------------------
+UNIQUE FEATURES (MUST INCLUDE)
+---------------------------------------
+
+1. Scam Simulation Mode
+Show:
+- what happens if user clicks link
+- data theft risk
+- account compromise
+- financial loss risk
+
+2. Threat Breakdown Pipeline
+Show:
+- Domain Analysis
+- Keyword Analysis
+- Threat Intelligence Check
+- Final Risk Score
+
+3. Risk Reasoning Tree
+Step-by-step explanation of how decision was made
+
+4. Threat Level Indicator
+- Safe (green)
+- Caution (yellow)
+- Dangerous (orange)
+- Critical (red)
+
+5. Confidence Score
+
+6. Live Threat Feed
+Show recent threats detected
+
+7. Safe Alternative Suggestion
+Suggest official website if scam detected
+
+8. Copyable Report
+Generate structured report
+
+9. Export Report (.txt)
+
+10. Cybercrime Reporting Feature
+Add button:
+"Report to Cybercrime"
+
+On click:
+- show instructions
+- provide link:
+https://cybercrime.gov.in
+- allow copying report details
+
+11. Dashboard Stats
+- total scans
+- threats detected
+- safe vs malicious
+
+12. Scan History
+
+13. Demo Mode
+Preload scam examples
+
+14. Input Type Detection
+
+15. Analysis Time display
+
+---------------------------------------
+UI / UX REQUIREMENTS
+---------------------------------------
+
+Design must be:
+
+- clean
+- modern
+- professional
+- cybersecurity-style dashboard
+
+Use:
+- card layout
+- subtle animations
+- clear typography
+- minimal clutter
+
+Add:
+- dark mode toggle
+- loading animations:
+  "Scanning..."
+  "Analyzing patterns..."
+  "Checking threat intelligence..."
+
+---------------------------------------
+PWA REQUIREMENTS (CRITICAL)
+---------------------------------------
+
+Make the app installable:
+
+1. Add manifest.json
+- app name: DigiKavach AI
+- icons
+- theme color
+- display: standalone
+
+2. Add service worker
+- cache assets
+- basic offline support
+
+3. Add install button:
+"Install DigiKavach"
+
+4. Must work on:
+- mobile
+- tablet
+- desktop
+
+---------------------------------------
+RESPONSIVE DESIGN
+---------------------------------------
+
+Ensure:
+- mobile-first design
+- touch-friendly UI
+- works on all screen sizes
+
+---------------------------------------
+CONFIGURATION (IMPORTANT)
+---------------------------------------
+
+Create ONE central config file:
+
+config.py or .env
+
+Store:
+- Google Safe Browsing API key
+- AI API keys
+
+All code must import from this file.
+
+Provide:
+- config.example file
+- instructions to update keys
+
+---------------------------------------
+CODE STRUCTURE
+---------------------------------------
+
+Organize:
+
+/backend
+/detector
+/data
+/frontend
+/config
+/database
+
+Keep logic modular.
+
+---------------------------------------
+IMPORTANT CONDITIONS
+---------------------------------------
+
+- google.com MUST always be SAFE
+- no hardcoded fake results
+- real logic must drive output
+- fast and responsive
+- handle API failure gracefully
+
+---------------------------------------
+FINAL OUTPUT
+---------------------------------------
+
+After building, show:
+
+1. Project structure
+2. How to run
+3. How to deploy on Replit
+4. Where detection logic is
+5. Where config file is
+6. How to update API keys
+7. How PWA works
