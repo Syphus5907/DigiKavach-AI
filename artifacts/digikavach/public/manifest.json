@@ -1,0 +1,29 @@
+{
+  "name": "DigiKavach AI",
+  "short_name": "DigiKavach",
+  "description": "Intelligent Digital Armor Against Cyber Threats — by SyphusLabs",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0e1a",
+  "theme_color": "#0d1f3c",
+  "orientation": "portrait-primary",
+  "categories": ["security", "utilities"],
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Scan URL",
+      "short_name": "Scan",
+      "description": "Analyze a URL for threats",
+      "url": "/?tab=url",
+      "icons": [{ "src": "/favicon.svg", "sizes": "any" }]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+packages:
+  "framer-motion": "For fluid, stunning entry animations and loading states"
+  "recharts": "For the dashboard analytics charts"
+  "date-fns": "For formatting timestamps nicely"
+  "lucide-react": "For consistent, beautiful iconography"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility to merge tailwind classes efficiently"
+
+images:
+  - path: "artifacts/digikavach/public/images/cyber-hero.png"
+    description: "Abstract dark navy and bright cyan glowing grid lines, futuristic cybersecurity texture, subtle depth"
+    aspect_ratio: "16:9"
+
+notes:
+  - Hooks are imported from @workspace/api-client-react
+  - wouter is used for routing
+  - PWA manifest and service worker included for mobile installation
