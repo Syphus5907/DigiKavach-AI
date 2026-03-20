@@ -3,23 +3,25 @@ import { TrendingUp, Globe, AlertTriangle, Shield, MapPin, Calendar, BarChart3, 
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell, PieChart, Pie } from "recharts";
 import { cn } from "@/lib/utils";
 
+const ease = [0.25, 0.1, 0.25, 1] as const;
+
 const fadeUp = {
-  initial: { opacity: 0, y: 20 },
+  initial: { opacity: 0, y: 16 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] }
+  transition: { duration: 0.5, ease }
 };
 
 const stagger = {
-  animate: { transition: { staggerChildren: 0.08 } }
+  animate: { transition: { staggerChildren: 0.05 } }
 };
 
 const TRENDING_SCAMS = [
-  { name: "UPI/Banking Fraud", count: 42300, change: "+18%", color: "#ef4444", icon: "🏦" },
-  { name: "Fake KYC Updates", count: 31200, change: "+34%", color: "#f97316", icon: "📋" },
-  { name: "Delivery Scams", count: 28900, change: "+12%", color: "#eab308", icon: "📦" },
-  { name: "Job Offer Scams", count: 24100, change: "+27%", color: "#8b5cf6", icon: "💼" },
-  { name: "Lottery/Prize Fraud", count: 19800, change: "+8%", color: "#ec4899", icon: "🎰" },
-  { name: "Romance/Dating Scams", count: 15600, change: "+41%", color: "#f43f5e", icon: "💕" },
+  { name: "UPI/Banking Fraud", count: 42300, change: "+18%", icon: "🏦" },
+  { name: "Fake KYC Updates", count: 31200, change: "+34%", icon: "📋" },
+  { name: "Delivery Scams", count: 28900, change: "+12%", icon: "📦" },
+  { name: "Job Offer Scams", count: 24100, change: "+27%", icon: "💼" },
+  { name: "Lottery/Prize Fraud", count: 19800, change: "+8%", icon: "🎰" },
+  { name: "Romance Scams", count: 15600, change: "+41%", icon: "💕" },
 ];
 
 const CATEGORY_DATA = [
@@ -62,12 +64,22 @@ const NEW_PATTERNS = [
   { title: "WhatsApp Investment Groups", desc: "Fake crypto/stock trading groups promising guaranteed returns of 300%+", risk: "Critical", date: "Jan 2026" },
 ];
 
+const tooltipStyle = {
+  backgroundColor: "hsla(225, 15%, 10%, 0.95)",
+  borderColor: "hsla(220, 14%, 22%, 0.3)",
+  borderRadius: "12px",
+  fontSize: "12px",
+  color: "hsl(220 20% 92%)",
+  backdropFilter: "blur(20px)",
+  boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
+};
+
 export default function ScamTrends() {
   return (
-    <motion.div variants={stagger} initial="initial" animate="animate" className="space-y-6">
+    <motion.div variants={stagger} initial="initial" animate="animate" className="space-y-5">
       <motion.div variants={fadeUp}>
-        <h1 className="text-2xl md:text-3xl font-display font-bold text-foreground">Scam Trends</h1>
-        <p className="text-sm text-muted-foreground mt-1">Real-time cyber threat landscape across India</p>
+        <h1 className="text-[1.5rem] md:text-[1.75rem] font-display font-bold text-foreground tracking-tight">Scam Trends</h1>
+        <p className="text-[13px] text-muted-foreground mt-0.5">Real-time cyber threat landscape</p>
       </motion.div>
 
       <motion.div variants={fadeUp} className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -77,55 +89,52 @@ export default function ScamTrends() {
         <QuickStat icon={Shield} label="Blocked Today" value="4.2K" color="success" />
       </motion.div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <motion.div variants={fadeUp} className="glass-card rounded-2xl p-5">
-          <h3 className="text-sm font-display font-bold mb-4 text-foreground flex items-center">
-            <div className="w-7 h-7 rounded-md bg-destructive/10 border border-destructive/20 flex items-center justify-center mr-2">
+          <h3 className="text-[14px] font-display font-bold mb-4 text-foreground flex items-center">
+            <div className="w-7 h-7 rounded-[10px] bg-destructive/8 border border-destructive/12 flex items-center justify-center mr-2.5">
               <TrendingUp className="w-3.5 h-3.5 text-destructive" />
             </div>
             Trending Scam Types
           </h3>
-          <div className="space-y-3">
+          <div className="space-y-2">
             {TRENDING_SCAMS.map((scam, idx) => (
               <motion.div
                 key={scam.name}
-                initial={{ opacity: 0, x: -10 }}
+                initial={{ opacity: 0, x: -8 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.1 + idx * 0.06 }}
-                className="flex items-center justify-between p-3 rounded-lg bg-background/30 border border-border/20 hover:border-border/40 transition-colors"
+                transition={{ delay: 0.1 + idx * 0.04, ease }}
+                className="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] hover:border-white/[0.08] transition-all duration-200"
               >
                 <div className="flex items-center space-x-3">
-                  <span className="text-lg">{scam.icon}</span>
+                  <span className="text-[16px]">{scam.icon}</span>
                   <div>
-                    <p className="text-sm font-medium text-foreground/90">{scam.name}</p>
-                    <p className="text-[11px] text-muted-foreground">{scam.count.toLocaleString()} reports</p>
+                    <p className="text-[13px] font-medium text-foreground/85">{scam.name}</p>
+                    <p className="text-[11px] text-muted-foreground/50">{scam.count.toLocaleString()} reports</p>
                   </div>
                 </div>
-                <span className="text-xs font-bold text-destructive bg-destructive/10 px-2 py-1 rounded-md">{scam.change}</span>
+                <span className="text-[11px] font-semibold text-destructive bg-destructive/8 px-2 py-0.5 rounded-md">{scam.change}</span>
               </motion.div>
             ))}
           </div>
         </motion.div>
 
         <motion.div variants={fadeUp} className="glass-card rounded-2xl p-5">
-          <h3 className="text-sm font-display font-bold mb-4 text-foreground flex items-center">
-            <div className="w-7 h-7 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center mr-2">
+          <h3 className="text-[14px] font-display font-bold mb-4 text-foreground flex items-center">
+            <div className="w-7 h-7 rounded-[10px] bg-primary/8 border border-primary/12 flex items-center justify-center mr-2.5">
               <BarChart3 className="w-3.5 h-3.5 text-primary" />
             </div>
-            Monthly Reports (2025-26)
+            Monthly Reports
           </h3>
-          <div className="h-[300px]">
+          <div className="h-[280px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={MONTHLY_DATA}>
-                <XAxis dataKey="month" tick={{ fill: "hsl(215 16% 57%)", fontSize: 11 }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fill: "hsl(215 16% 57%)", fontSize: 11 }} axisLine={false} tickLine={false} width={40} />
-                <Tooltip
-                  contentStyle={{ backgroundColor: "hsl(222 47% 8%)", borderColor: "hsl(216 34% 17%)", borderRadius: "10px", fontSize: "12px", color: "hsl(213 31% 91%)" }}
-                  cursor={{ fill: "rgba(6,182,212,0.05)" }}
-                />
-                <Bar dataKey="reports" radius={[4, 4, 0, 0]}>
+                <XAxis dataKey="month" tick={{ fill: "hsl(220 10% 45%)", fontSize: 11 }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fill: "hsl(220 10% 45%)", fontSize: 11 }} axisLine={false} tickLine={false} width={38} />
+                <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(6,182,212,0.03)" }} />
+                <Bar dataKey="reports" radius={[5, 5, 0, 0]}>
                   {MONTHLY_DATA.map((_, i) => (
-                    <Cell key={i} fill={i === MONTHLY_DATA.length - 1 ? "#ef4444" : i >= MONTHLY_DATA.length - 3 ? "#f97316" : "#06b6d4"} />
+                    <Cell key={i} fill={i === MONTHLY_DATA.length - 1 ? "#f87171" : i >= MONTHLY_DATA.length - 3 ? "#fb923c" : "#06b6d4"} fillOpacity={0.8} />
                   ))}
                 </Bar>
               </BarChart>
@@ -134,30 +143,30 @@ export default function ScamTrends() {
         </motion.div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <motion.div variants={fadeUp} className="glass-card rounded-2xl p-5">
-          <h3 className="text-sm font-display font-bold mb-4 text-foreground flex items-center">
-            <div className="w-7 h-7 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center mr-2">
+          <h3 className="text-[14px] font-display font-bold mb-4 text-foreground flex items-center">
+            <div className="w-7 h-7 rounded-[10px] bg-primary/8 border border-primary/12 flex items-center justify-center mr-2.5">
               <Globe className="w-3.5 h-3.5 text-primary" />
             </div>
-            Category Breakdown
+            Categories
           </h3>
-          <div className="h-[200px]">
+          <div className="h-[180px]">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
-                <Pie data={CATEGORY_DATA} cx="50%" cy="50%" innerRadius={50} outerRadius={70} paddingAngle={3} dataKey="value" stroke="none">
+                <Pie data={CATEGORY_DATA} cx="50%" cy="50%" innerRadius={48} outerRadius={66} paddingAngle={4} dataKey="value" stroke="none">
                   {CATEGORY_DATA.map((_, i) => (
-                    <Cell key={i} fill={CAT_COLORS[i]} />
+                    <Cell key={i} fill={CAT_COLORS[i]} fillOpacity={0.8} />
                   ))}
                 </Pie>
-                <Tooltip contentStyle={{ backgroundColor: "hsl(222 47% 8%)", borderColor: "hsl(216 34% 17%)", borderRadius: "10px", fontSize: "12px" }} />
+                <Tooltip contentStyle={tooltipStyle} />
               </PieChart>
             </ResponsiveContainer>
           </div>
-          <div className="flex flex-wrap gap-3 justify-center mt-2">
+          <div className="flex flex-wrap gap-2.5 justify-center mt-3">
             {CATEGORY_DATA.map((d, i) => (
-              <span key={d.name} className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: CAT_COLORS[i] }} />
+              <span key={d.name} className="flex items-center gap-1.5 text-[11px] text-muted-foreground/60">
+                <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: CAT_COLORS[i] }} />
                 {d.name} ({d.value}%)
               </span>
             ))}
@@ -165,38 +174,36 @@ export default function ScamTrends() {
         </motion.div>
 
         <motion.div variants={fadeUp} className="glass-card rounded-2xl p-5 lg:col-span-2">
-          <h3 className="text-sm font-display font-bold mb-4 text-foreground flex items-center">
-            <div className="w-7 h-7 rounded-md bg-warning/10 border border-warning/20 flex items-center justify-center mr-2">
+          <h3 className="text-[14px] font-display font-bold mb-4 text-foreground flex items-center">
+            <div className="w-7 h-7 rounded-[10px] bg-warning/8 border border-warning/12 flex items-center justify-center mr-2.5">
               <MapPin className="w-3.5 h-3.5 text-warning" />
             </div>
-            Region-wise Hotspots
+            Regional Hotspots
           </h3>
-          <div className="space-y-2.5">
+          <div className="space-y-2">
             {REGIONAL.map((r, idx) => (
               <motion.div
                 key={r.region}
-                initial={{ opacity: 0, x: -10 }}
+                initial={{ opacity: 0, x: -8 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.2 + idx * 0.05 }}
-                className="flex items-center justify-between p-3 rounded-lg bg-background/30 border border-border/20"
+                transition={{ delay: 0.15 + idx * 0.04, ease }}
+                className="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/[0.04]"
               >
-                <div className="flex items-center space-x-3">
+                <div className="flex items-center space-x-2.5">
                   <div className={cn(
-                    "w-2 h-2 rounded-full",
-                    r.severity === "critical" ? "bg-destructive shadow-[0_0_6px_rgba(239,68,68,0.8)]" :
-                    r.severity === "high" ? "bg-orange-500 shadow-[0_0_6px_rgba(249,115,22,0.8)]" :
-                    "bg-warning shadow-[0_0_6px_rgba(234,179,8,0.8)]"
+                    "w-1.5 h-1.5 rounded-full",
+                    r.severity === "critical" ? "bg-destructive" : r.severity === "high" ? "bg-orange-400" : "bg-warning"
                   )} />
                   <div>
-                    <p className="text-sm font-medium text-foreground/90">{r.region}</p>
-                    <p className="text-[11px] text-muted-foreground">{r.type} · {r.scams.toLocaleString()} cases</p>
+                    <p className="text-[13px] font-medium text-foreground/85">{r.region}</p>
+                    <p className="text-[11px] text-muted-foreground/50">{r.type} · {r.scams.toLocaleString()} cases</p>
                   </div>
                 </div>
                 <span className={cn(
-                  "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border",
-                  r.severity === "critical" ? "text-destructive bg-destructive/10 border-destructive/20" :
-                  r.severity === "high" ? "text-orange-400 bg-orange-500/10 border-orange-500/20" :
-                  "text-warning bg-warning/10 border-warning/20"
+                  "text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md border",
+                  r.severity === "critical" ? "text-destructive/80 bg-destructive/6 border-destructive/10" :
+                  r.severity === "high" ? "text-orange-400/80 bg-orange-400/6 border-orange-400/10" :
+                  "text-warning/80 bg-warning/6 border-warning/10"
                 )}>{r.severity}</span>
               </motion.div>
             ))}
@@ -205,30 +212,30 @@ export default function ScamTrends() {
       </div>
 
       <motion.div variants={fadeUp} className="glass-card rounded-2xl p-5">
-        <h3 className="text-sm font-display font-bold mb-4 text-foreground flex items-center">
-          <div className="w-7 h-7 rounded-md bg-destructive/10 border border-destructive/20 flex items-center justify-center mr-2">
+        <h3 className="text-[14px] font-display font-bold mb-4 text-foreground flex items-center">
+          <div className="w-7 h-7 rounded-[10px] bg-destructive/8 border border-destructive/12 flex items-center justify-center mr-2.5">
             <Zap className="w-3.5 h-3.5 text-destructive" />
           </div>
-          Emerging Scam Patterns
+          Emerging Patterns
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {NEW_PATTERNS.map((p, idx) => (
             <motion.div
               key={p.title}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 + idx * 0.08 }}
-              className="p-4 rounded-lg bg-background/30 border border-border/20 hover:border-border/40 transition-colors"
+              transition={{ delay: 0.2 + idx * 0.05, ease }}
+              className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.04] hover:border-white/[0.08] transition-all duration-200"
             >
               <div className="flex items-center justify-between mb-2">
                 <span className={cn(
-                  "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border",
-                  p.risk === "Critical" ? "text-destructive bg-destructive/10 border-destructive/20" : "text-orange-400 bg-orange-500/10 border-orange-500/20"
+                  "text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md border",
+                  p.risk === "Critical" ? "text-destructive/80 bg-destructive/6 border-destructive/10" : "text-orange-400/80 bg-orange-400/6 border-orange-400/10"
                 )}>{p.risk}</span>
-                <span className="text-[10px] text-muted-foreground flex items-center gap-1"><Calendar className="w-3 h-3" />{p.date}</span>
+                <span className="text-[10px] text-muted-foreground/40 flex items-center gap-1"><Calendar className="w-3 h-3" />{p.date}</span>
               </div>
-              <h4 className="text-sm font-bold text-foreground mb-1">{p.title}</h4>
-              <p className="text-xs text-foreground/60 leading-relaxed">{p.desc}</p>
+              <h4 className="text-[13px] font-semibold text-foreground/90 mb-1">{p.title}</h4>
+              <p className="text-[12px] text-foreground/50 leading-relaxed">{p.desc}</p>
             </motion.div>
           ))}
         </div>
@@ -239,20 +246,20 @@ export default function ScamTrends() {
 
 function QuickStat({ icon: Icon, label, value, color }: { icon: any; label: string; value: string; color: string }) {
   const colorMap: Record<string, { bg: string; text: string; border: string }> = {
-    primary: { bg: "bg-primary/8", text: "text-primary", border: "border-primary/15" },
-    destructive: { bg: "bg-destructive/8", text: "text-destructive", border: "border-destructive/15" },
-    success: { bg: "bg-success/8", text: "text-success", border: "border-success/15" },
-    warning: { bg: "bg-warning/8", text: "text-warning", border: "border-warning/15" },
+    primary: { bg: "bg-primary/6", text: "text-primary", border: "border-primary/10" },
+    destructive: { bg: "bg-destructive/6", text: "text-destructive", border: "border-destructive/10" },
+    success: { bg: "bg-success/6", text: "text-success", border: "border-success/10" },
+    warning: { bg: "bg-warning/6", text: "text-warning", border: "border-warning/10" },
   };
   const c = colorMap[color] || colorMap.primary;
   return (
     <motion.div variants={fadeUp} className="glass-card p-4 rounded-xl flex items-center space-x-3">
-      <div className={cn("w-10 h-10 rounded-lg flex items-center justify-center border shrink-0", c.bg, c.border)}>
-        <Icon className={cn("w-5 h-5", c.text)} />
+      <div className={cn("w-9 h-9 rounded-[10px] flex items-center justify-center border shrink-0", c.bg, c.border)}>
+        <Icon className={cn("w-4 h-4", c.text)} />
       </div>
       <div className="min-w-0">
-        <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider truncate">{label}</p>
-        <p className="text-xl font-display font-bold text-foreground">{value}</p>
+        <p className="text-[10px] font-medium text-muted-foreground/50 uppercase tracking-wider truncate">{label}</p>
+        <p className="text-lg font-display font-bold text-foreground">{value}</p>
       </div>
     </motion.div>
   );
