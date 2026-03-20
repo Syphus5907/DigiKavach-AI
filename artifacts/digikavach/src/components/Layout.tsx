@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { ShieldCheck, LayoutDashboard, Download, Menu, X, ShieldAlert, Smartphone, Share } from "lucide-react";
+import { ShieldCheck, LayoutDashboard, Download, Menu, X, ShieldAlert, Smartphone, Share, TrendingUp, BookOpen } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -55,6 +55,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const navLinks = [
     { href: "/", label: "Scan Threat", icon: ShieldAlert },
     { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+    { href: "/trends", label: "Trends", icon: TrendingUp },
+    { href: "/learn", label: "Learn & Stay Safe", icon: BookOpen },
   ];
 
   return (

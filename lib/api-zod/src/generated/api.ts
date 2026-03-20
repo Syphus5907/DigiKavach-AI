@@ -20,10 +20,13 @@ export const HealthCheckResponse = zod.object({
  */
 export const analyzeThreatBodyDemoModeDefault = false;
 
+export const analyzeThreatBodyPrivateModeDefault = false;
+
 export const AnalyzeThreatBody = zod.object({
   type: zod.enum(["url", "message", "ocr"]),
   content: zod.string(),
   demoMode: zod.boolean().default(analyzeThreatBodyDemoModeDefault),
+  privateMode: zod.boolean().default(analyzeThreatBodyPrivateModeDefault),
 });
 
 export const AnalyzeThreatResponse = zod.object({

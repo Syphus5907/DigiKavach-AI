@@ -153,6 +153,9 @@ components:
         demoMode:
           type: boolean
           default: false
+        privateMode:
+          type: boolean
+          default: false
       required:
         - type
         - content

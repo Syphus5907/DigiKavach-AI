@@ -15,7 +15,7 @@ router.post("/scan", async (req, res) => {
       return;
     }
 
-    const { type, content, demoMode } = parsed.data;
+    const { type, content, demoMode, privateMode } = parsed.data;
 
     let inputContent = content;
     let inputType = type;
@@ -32,6 +32,31 @@ router.post("/scan", async (req, res) => {
     }
 
     const result = await detect(inputType, inputContent);
+
+    if (privateMode) {
+      res.json({
+        id: 0,
+        inputType,
+        content: inputContent,
+        riskScore: result.riskScore,
+        trustScore: result.trustScore,
+        threatLevel: result.threatLevel,
+        scamCategory: result.scamCategory,
+        confidence: result.confidence,
+        redFlags: result.redFlags,
+        aiExplanation: result.aiExplanation,
+        simpleExplanation: result.simpleExplanation,
+        safetyRecommendation: result.safetyRecommendation,
+        safeAlternative: result.safeAlternative ?? null,
+        analysisTime: result.analysisTime,
+        timestamp: new Date().toISOString(),
+        pipeline: result.pipeline,
+        reasoningTree: result.reasoningTree,
+        scamSimulation: result.scamSimulation ?? null,
+        googleSafeBrowsingResult: result.googleSafeBrowsingResult ?? null,
+      });
+      return;
+    }
 
     const [inserted] = await db.insert(scansTable).values({
       inputType,

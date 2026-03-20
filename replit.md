@@ -15,6 +15,9 @@ DigiKavach AI is a production-quality cybersecurity platform by **SyphusLabs** (
 - **API framework**: Express 5
 - **Database**: PostgreSQL + Drizzle ORM
 - **Frontend**: React + Vite + Tailwind CSS + Framer Motion
+- **OCR**: Tesseract.js (client-side screenshot text extraction)
+- **PDF Export**: jsPDF (dark-themed PDF reports)
+- **Charts**: Recharts (bar charts, pie charts)
 - **Validation**: Zod (`zod/v4`), `drizzle-zod`
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle for API), Vite (frontend)
@@ -41,8 +44,10 @@ DigiKavach AI is a production-quality cybersecurity platform by **SyphusLabs** (
 │       │   └── favicon.svg    # Shield icon
 │       └── src/
 │           ├── pages/
-│           │   ├── Home.tsx       # Main scan page
-│           │   └── Dashboard.tsx  # Stats + history + live feed
+│           │   ├── Home.tsx       # Main scan page (URL, Message, Screenshot OCR)
+│           │   ├── Dashboard.tsx  # Stats + history + live feed
+│           │   ├── ScamTrends.tsx # Trending scams, charts, regional hotspots
+│           │   └── LearnSafe.tsx  # Educational module (8 scam types)
 │           └── components/
 │               ├── Layout.tsx     # Nav + footer (SyphusLabs branding)
 │               └── Gauge.tsx      # Risk/trust score gauge
@@ -55,6 +60,48 @@ DigiKavach AI is a production-quality cybersecurity platform by **SyphusLabs** (
 └── package.json
 ```
 
+## Features
+
+### Core Scanning
+- URL analysis (suspicious TLDs, brand impersonation, domain entropy)
+- Message analysis (20+ weighted pattern groups for phishing, banking, KYC, job, delivery, lottery scams)
+- Screenshot OCR (Tesseract.js — upload image, extract text, analyze)
+- Suspicious phrase highlighting with category badges in results
+- Demo scam button for quick testing
+
+### Privacy Mode
+- Toggle on scan page (Eye/EyeOff icon)
+- When enabled, backend skips DB insert (`privateMode` flag in API request)
+- localStorage scan history also skipped
+- Privacy statement displayed: "Your scans are not stored or shared"
+
+### Export & Reporting
+- Copy report to clipboard
+- Export as .txt file
+- Export as dark-themed PDF (jsPDF)
+- Report to cybercrime portal (cybercrime.gov.in) dialog
+
+### Scam Trends Dashboard (/trends)
+- Quick stat cards (Active Threats, Monthly Change, States Affected, Blocked Today)
+- Trending scam types with report counts and change percentages
+- Monthly reports bar chart (Recharts)
+- Category breakdown pie chart
+- Region-wise hotspots with severity levels
+- Emerging scam patterns section
+
+### Learn & Stay Safe (/learn)
+- 8 scam types: Phishing, Banking/KYC, Delivery, Job, OTP, QR Code, Romance, Lottery
+- Animated accordion UI for each topic
+- Three sections per topic: How It Works, Warning Signs, How to Stay Safe
+- Cybercrime reporting information (helpline 1930)
+
+### PWA
+- manifest.json — app name, icons, standalone display
+- sw.js — service worker with cache-first strategy, offline API fallback
+- Install popup auto-appears after 3s (iOS/Android aware)
+- Install button in navbar (uses beforeinstallprompt)
+- Dismissal stored in sessionStorage
+
 ## How to Update API Keys
 
 All API keys are stored as environment variables (Secrets tab). The app reads them at runtime:
@@ -63,8 +110,6 @@ All API keys are stored as environment variables (Secrets tab). The app reads th
 - `HUGGINGFACE_API_KEY` — AI message classification
 
 Both are **optional**. The app works with its built-in heuristic detection engine without any API keys.
-
-The `config.js` at the root documents these keys and `config.example.js` has setup instructions.
 
 ## Detection Logic
 
@@ -98,19 +143,13 @@ Located in: `artifacts/api-server/src/lib/detector.ts`
 - Capped at 0-100 range
 - Threat levels: safe / suspicious / scam / phishing / critical
 
-## PWA
-
-- `manifest.json` — app name, icons, standalone display
-- `sw.js` — service worker with cache-first strategy, offline API fallback
-- Install button in navbar (uses `beforeinstallprompt`)
-- Works on mobile, tablet, desktop
-
 ## Branding
 
 - Company: SyphusLabs
 - Developer: Vatsal Nath
 - No mention of Replit or any AI tools anywhere in the UI
 - Footer: "Made by SyphusLabs | Developer: Vatsal Nath"
+- No voice input feature (removed per user request)
 
 ## Running
 
@@ -120,4 +159,4 @@ Located in: `artifacts/api-server/src/lib/detector.ts`
 
 ## Database
 
-Table: `scans` — stores all scan results with full analysis data including risk scores, red flags, pipeline steps, reasoning tree, and scam simulation.
+Table: `scans` — stores all scan results with full analysis data including risk scores, red flags, pipeline steps, reasoning tree, and scam simulation. Private mode scans are NOT stored in the database.

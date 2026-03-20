@@ -22,6 +22,7 @@ export interface ScanRequest {
   type: ScanRequestType;
   content: string;
   demoMode?: boolean;
+  privateMode?: boolean;
 }
 
 export type RedFlagSeverity =
