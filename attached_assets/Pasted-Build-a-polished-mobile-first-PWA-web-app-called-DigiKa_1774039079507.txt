@@ -1,0 +1,188 @@
+Build a polished, mobile-first PWA web app called “DigiKavach”.
+
+Goal:
+DigiKavach is a scam detection and cyber safety awareness platform. It should help users check suspicious messages, links, and screenshots, then explain the risk in simple language. It should feel modern, trustworthy, fast, and clean. The app must be hackathon-ready, demo-friendly, and fully responsive on desktop and mobile.
+
+Core requirements:
+1. Create a beautiful homepage with a strong hero section, app branding, and clear call-to-action buttons like:
+   - Analyze Message
+   - Scan Screenshot
+   - View Scam Trends
+   - Learn & Stay Safe
+
+2. Main analyzer section:
+   - User can paste suspicious text messages, emails, WhatsApp messages, SMS content, or URLs.
+   - User can also upload a screenshot image.
+   - If screenshot is uploaded, extract text using OCR and analyze that extracted text.
+   - Show the extracted text clearly before analysis.
+
+3. Threat scoring engine:
+   - Do not make this a heavy AI-only detector.
+   - Use practical rule-based logic plus optional lightweight AI explanation.
+   - Show a Live Threat Score from 0 to 100.
+   - Use color-coded risk levels:
+     - Green = Safe
+     - Yellow = Suspicious
+     - Red = Dangerous
+   - Score should be based on things like:
+     - urgent or threatening language
+     - requests for OTP, password, bank info, money, payment
+     - suspicious or shortened links
+     - impersonation words like bank, police, government, delivery, KYC, support
+     - reward or lottery language
+     - account suspension threats
+     - spelling patterns or scam trigger phrases
+
+4. Explanation engine:
+   - After analysis, explain in simple human language why the content is risky.
+   - Example style:
+     “This message appears suspicious because it creates urgency, asks for sensitive action, and contains a suspicious link.”
+   - Also show a breakdown of triggered signals.
+
+5. Suspicious phrase highlighting:
+   - Highlight risky words or phrases found in the message.
+   - Example tags:
+     - Urgent action
+     - OTP request
+     - Bank impersonation
+     - Prize scam
+     - Suspicious link
+
+6. Screenshot analyzer:
+   - Upload image support
+   - OCR text extraction
+   - Then run same detection logic on extracted text
+   - Show uploaded image preview
+   - Show extracted text in a neat box
+   - Then show score, explanation, and highlights
+
+7. Global scam trends dashboard:
+   - Create a modern dashboard page or section.
+   - Show cards and charts for:
+     - Trending scam types
+     - Most common scam categories
+     - New scam patterns
+     - Region-wise scam examples
+   - Use clean mock/demo data if live data is not available.
+   - Make it visually impressive for hackathon demo.
+
+8. Learn & Stay Safe section:
+   - This replaces scam simulator.
+   - Create an educational module called “Learn & Stay Safe”.
+   - Include:
+     - common scam types
+     - phishing
+     - fake delivery scams
+     - fake bank/KYC scams
+     - fake job scams
+     - OTP fraud
+     - QR code scams
+     - romance scams
+   - For each topic show:
+     - How the scam works
+     - Warning signs
+     - How to stay safe
+   - Add simple cards or accordion UI for this.
+
+9. Report scam feature:
+   - Add a “Report This Scam” button after analysis.
+   - Generate a structured report containing:
+     - scanned text
+     - OCR text if any
+     - threat score
+     - detected reasons
+     - date and time
+   - Let user:
+     - copy the report
+     - download as PDF
+   - Add a section with a placeholder/reporting link button for cybercrime reporting portal
+
+10. Privacy mode:
+   - Add a toggle called “Private Scan Mode”
+   - Show a clear privacy statement:
+     “Your scans are not stored or shared.”
+   - In private mode, keep all scan history only locally in browser storage or disable storage entirely depending on implementation.
+   - Privacy-first design is important.
+
+11. Scan history:
+   - Add a small local-only history section showing recent scans.
+   - Store only in browser local storage.
+   - Let user clear history easily.
+   - Make it privacy friendly.
+
+12. Voice input:
+   - Add optional speech-to-text support so a user can speak suspicious content and analyze it.
+   - Keep this clean and simple if browser supports it.
+
+13. PWA support:
+   - Make this installable as a Progressive Web App.
+   - Add manifest, service worker, icons, install prompt support.
+   - Fully responsive on mobile, tablet, desktop.
+   - It should feel app-like on phone.
+
+14. UI/UX:
+   - Design should feel modern, cyber safety focused, and premium.
+   - Use a clean layout with glassmorphism or modern card UI if suitable.
+   - Color palette should communicate trust and safety.
+   - Smooth animations, hover states, and polished transitions.
+   - Keep the app easy for non-technical users.
+   - Strong emphasis on clarity and confidence.
+
+15. Pages or sections:
+   - Home
+   - Analyzer
+   - Trends Dashboard
+   - Learn & Stay Safe
+   - Report / Export
+   - Optional About section
+
+16. Technical expectations:
+   - Use a clean and scalable project structure.
+   - Use reusable components.
+   - Add comments in code where helpful.
+   - Put all configuration values, constants, keyword lists, thresholds, and future API keys in one dedicated config file so they are easy to change later.
+   - Make it easy to extend.
+
+17. Suggested stack:
+   - Frontend: React + Tailwind CSS
+   - If needed: Vite or Next.js
+   - OCR: Tesseract.js
+   - PDF export: jsPDF or equivalent
+   - Charts: Recharts or equivalent
+   - PWA support: proper manifest and service worker
+   - Local storage for history
+   - Web Speech API for voice input if available
+
+18. Important implementation note:
+   - This is not meant to be an overcomplicated enterprise backend.
+   - Prioritize a smooth frontend demo with smart rule-based detection.
+   - Mock some data where needed, but make the product feel real and usable.
+
+19. Detection logic details:
+   - Create a maintainable scam scoring system with weighted rules.
+   - Example:
+     - urgent wording adds score
+     - money request adds score
+     - OTP/password request adds score
+     - suspicious URL adds score
+     - impersonation adds score
+     - reward/lottery adds score
+   - Cap score at 100.
+   - Also add a trust indicator summary.
+
+20. Deliverables:
+   - Build the full project
+   - Make it run properly
+   - Include clean sample data
+   - Include a few demo scam messages preloaded for testing
+   - Make all sections visually complete
+   - Ensure there are no placeholder broken sections
+
+21. Bonus polish:
+   - Add a “Try Demo Example” button
+   - Add loading animation during scan
+   - Add success/error toasts
+   - Add empty states and helpful instructions
+   - Add icons throughout for a premium feel
+
+Please generate the full working project with all necessary files, components, styling, OCR flow, PWA setup, sample data, and a clean architecture. Focus on making it look like a hackathon-winning real product, not just a basic prototype.
