@@ -244,3 +244,13 @@
   border-color: hsla(199, 89%, 48%, 0.4);
   box-shadow: 0 0 0 3px hsla(199, 89%, 48%, 0.08);
 }
+
+@media (max-width: 639px) {
+  .glass-card {
+    border-radius: 16px;
+  }
+  h1 {
+    font-size: 1.5rem !important;
+    line-height: 1.2;
+  }
+}

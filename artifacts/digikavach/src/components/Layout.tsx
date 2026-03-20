@@ -62,13 +62,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col relative">
       <header className="sticky top-0 z-50 ios-blur-bar border-b border-white/[0.06]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-6">
-          <div className="flex justify-between items-center h-[60px]">
-            <Link href="/" className="flex items-center space-x-2.5 group cursor-pointer">
-              <div className="w-8 h-8 rounded-[10px] bg-gradient-to-br from-primary via-blue-500 to-blue-600 flex items-center justify-center shadow-lg shadow-primary/15 group-hover:shadow-primary/25 transition-all duration-500">
-                <ShieldCheck className="w-[18px] h-[18px] text-white" />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="flex justify-between items-center h-[56px] sm:h-[60px]">
+            <Link href="/" className="flex items-center space-x-2 sm:space-x-2.5 group cursor-pointer">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-[9px] sm:rounded-[10px] bg-gradient-to-br from-primary via-blue-500 to-blue-600 flex items-center justify-center shadow-lg shadow-primary/15 group-hover:shadow-primary/25 transition-all duration-500">
+                <ShieldCheck className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-white" />
               </div>
-              <span className="font-display font-bold text-[17px] text-foreground tracking-tight">
+              <span className="font-display font-bold text-[15px] sm:text-[17px] text-foreground tracking-tight">
                 DigiKavach<span className="text-primary font-extrabold">.AI</span>
               </span>
             </Link>
@@ -160,14 +160,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </AnimatePresence>
       </header>
 
-      <main className="flex-1 max-w-6xl mx-auto px-5 sm:px-6 py-8 w-full">
+      <main className="flex-1 max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 w-full">
         {children}
       </main>
 
-      <footer className="border-t border-white/[0.04] py-8 mt-auto">
-        <div className="max-w-6xl mx-auto px-5 text-center">
-          <p className="text-[13px] text-muted-foreground/60 font-medium">
-            Made by <span className="text-foreground/80 font-semibold">SyphusLabs</span> <span className="text-muted-foreground/30 mx-1.5">|</span> Developer: <span className="text-primary/60 font-medium">Vatsal Nath</span>
+      <footer className="border-t border-white/[0.04] py-6 sm:py-8 mt-auto">
+        <div className="max-w-6xl mx-auto px-4 text-center">
+          <p className="text-[12px] sm:text-[13px] text-muted-foreground/60 font-medium">
+            Made by <span className="text-foreground/80 font-semibold">SyphusLabs</span> <span className="text-muted-foreground/30 mx-1">|</span> Developer: <span className="text-primary/60 font-medium">Vatsal Nath</span>
           </p>
         </div>
       </footer>

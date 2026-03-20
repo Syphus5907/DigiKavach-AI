@@ -68,10 +68,10 @@ export default function Dashboard() {
         <p className="text-[13px] text-muted-foreground mt-0.5">Threat overview and scan history</p>
       </motion.div>
 
-      <motion.div variants={fadeUp} className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <motion.div variants={fadeUp} className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
         <StatCard title="Total Scans" value={stats?.totalScans || 0} icon={Target} color="primary" />
-        <StatCard title="Threats Found" value={stats?.threatsDetected || 0} icon={ShieldAlert} color="destructive" />
-        <StatCard title="Safe Items" value={stats?.safeCount || 0} icon={ShieldCheck} color="success" />
+        <StatCard title="Threats" value={stats?.threatsDetected || 0} icon={ShieldAlert} color="destructive" />
+        <StatCard title="Safe" value={stats?.safeCount || 0} icon={ShieldCheck} color="success" />
         <StatCard title="Avg Risk" value={Math.round(stats?.avgRiskScore || 0)} icon={TrendingUp} color="warning" suffix="/100" />
       </motion.div>
 
@@ -243,14 +243,14 @@ function StatCard({ title, value, icon: Icon, color, suffix = "" }: { title: str
   const c = colorMap[color] || colorMap.primary;
 
   return (
-    <motion.div variants={fadeUp} className="glass-card p-4 rounded-xl flex items-center space-x-3">
-      <div className={cn("w-9 h-9 rounded-[10px] flex items-center justify-center border shrink-0", c.bg, c.border)}>
-        <Icon className={cn("w-4 h-4", c.text)} />
+    <motion.div variants={fadeUp} className="glass-card p-3.5 md:p-4 rounded-xl flex flex-col sm:flex-row sm:items-center gap-2.5 sm:space-x-3">
+      <div className={cn("w-8 h-8 sm:w-9 sm:h-9 rounded-[10px] flex items-center justify-center border shrink-0", c.bg, c.border)}>
+        <Icon className={cn("w-3.5 h-3.5 sm:w-4 sm:h-4", c.text)} />
       </div>
       <div className="min-w-0">
-        <p className="text-[10px] font-medium text-muted-foreground/50 uppercase tracking-wider truncate">{title}</p>
-        <p className="text-lg font-display font-bold text-foreground">
-          {value}<span className="text-[12px] text-muted-foreground/30 font-medium ml-0.5">{suffix}</span>
+        <p className="text-[9px] sm:text-[10px] font-medium text-muted-foreground/50 uppercase tracking-wider">{title}</p>
+        <p className="text-lg md:text-xl font-display font-bold text-foreground leading-tight">
+          {value}<span className="text-[11px] sm:text-[12px] text-muted-foreground/30 font-medium ml-0.5">{suffix}</span>
         </p>
       </div>
     </motion.div>

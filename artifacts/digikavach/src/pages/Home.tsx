@@ -297,14 +297,14 @@ Report to Cybercrime: https://cybercrime.gov.in | Helpline: 1930
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16, scale: 0.98 }}
             transition={{ duration: 0.4, ease }}
-            className="max-w-2xl mx-auto mt-10 md:mt-24"
+            className="max-w-2xl mx-auto mt-6 md:mt-24"
           >
-            <div className="text-center mb-12 md:mb-16">
+            <div className="text-center mb-8 md:mb-16">
               <motion.h1
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, ease }}
-                className="text-[2.5rem] md:text-[3.5rem] font-display font-extrabold text-foreground leading-[1.1] tracking-tight"
+                className="text-[2rem] sm:text-[2.5rem] md:text-[3.5rem] font-display font-extrabold text-foreground leading-[1.1] tracking-tight"
               >
                 Intelligent{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-400 to-primary">

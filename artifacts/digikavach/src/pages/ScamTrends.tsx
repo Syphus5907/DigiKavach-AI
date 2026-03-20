@@ -82,11 +82,11 @@ export default function ScamTrends() {
         <p className="text-[13px] text-muted-foreground mt-0.5">Real-time cyber threat landscape</p>
       </motion.div>
 
-      <motion.div variants={fadeUp} className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <QuickStat icon={AlertTriangle} label="Active Threats" value="156K+" color="destructive" />
-        <QuickStat icon={TrendingUp} label="This Month" value="+23%" color="warning" />
-        <QuickStat icon={Globe} label="States Affected" value="28" color="primary" />
-        <QuickStat icon={Shield} label="Blocked Today" value="4.2K" color="success" />
+      <motion.div variants={fadeUp} className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+        <QuickStat icon={AlertTriangle} label="Threats" value="156K+" color="destructive" />
+        <QuickStat icon={TrendingUp} label="Monthly" value="+23%" color="warning" />
+        <QuickStat icon={Globe} label="States" value="28" color="primary" />
+        <QuickStat icon={Shield} label="Blocked" value="4.2K" color="success" />
       </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -253,13 +253,13 @@ function QuickStat({ icon: Icon, label, value, color }: { icon: any; label: stri
   };
   const c = colorMap[color] || colorMap.primary;
   return (
-    <motion.div variants={fadeUp} className="glass-card p-4 rounded-xl flex items-center space-x-3">
-      <div className={cn("w-9 h-9 rounded-[10px] flex items-center justify-center border shrink-0", c.bg, c.border)}>
-        <Icon className={cn("w-4 h-4", c.text)} />
+    <motion.div variants={fadeUp} className="glass-card p-3.5 md:p-4 rounded-xl flex flex-col sm:flex-row sm:items-center gap-2.5 sm:space-x-3">
+      <div className={cn("w-8 h-8 sm:w-9 sm:h-9 rounded-[10px] flex items-center justify-center border shrink-0", c.bg, c.border)}>
+        <Icon className={cn("w-3.5 h-3.5 sm:w-4 sm:h-4", c.text)} />
       </div>
       <div className="min-w-0">
-        <p className="text-[10px] font-medium text-muted-foreground/50 uppercase tracking-wider truncate">{label}</p>
-        <p className="text-lg font-display font-bold text-foreground">{value}</p>
+        <p className="text-[9px] sm:text-[10px] font-medium text-muted-foreground/50 uppercase tracking-wider">{label}</p>
+        <p className="text-lg md:text-xl font-display font-bold text-foreground leading-tight">{value}</p>
       </div>
     </motion.div>
   );
