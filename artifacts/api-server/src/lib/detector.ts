@@ -1,4 +1,11 @@
-import { CONFIG } from "../../../../config.js";
+function getConfig() {
+  return {
+    GOOGLE_SAFE_BROWSING_API_KEY: process.env.GOOGLE_SAFE_BROWSING_API_KEY || "",
+    HUGGINGFACE_API_KEY: process.env.HUGGINGFACE_API_KEY || "",
+    GOOGLE_SAFE_BROWSING_URL: "https://safebrowsing.googleapis.com/v4/threatMatches:find",
+    HUGGINGFACE_MODEL: "facebook/bart-large-mnli",
+  };
+}
 
 const TRUSTED_DOMAINS = new Set([
   "google.com", "www.google.com", "gmail.com", "youtube.com", "maps.google.com",
@@ -145,10 +152,11 @@ export interface DetectionResult {
 }
 
 async function checkGoogleSafeBrowsing(url: string): Promise<{ threat: boolean; detail: string }> {
-  const apiKey = CONFIG.GOOGLE_SAFE_BROWSING_API_KEY;
+  const cfg = getConfig();
+  const apiKey = cfg.GOOGLE_SAFE_BROWSING_API_KEY;
   if (!apiKey) return { threat: false, detail: "API key not configured" };
   try {
-    const resp = await fetch(`${CONFIG.GOOGLE_SAFE_BROWSING_URL}?key=${apiKey}`, {
+    const resp = await fetch(`${cfg.GOOGLE_SAFE_BROWSING_URL}?key=${apiKey}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -173,11 +181,12 @@ async function checkGoogleSafeBrowsing(url: string): Promise<{ threat: boolean; 
 }
 
 async function runHuggingFaceClassification(text: string): Promise<{ label: string; score: number } | null> {
-  const apiKey = CONFIG.HUGGINGFACE_API_KEY;
+  const cfg = getConfig();
+  const apiKey = cfg.HUGGINGFACE_API_KEY;
   if (!apiKey) return null;
   try {
     const candidateLabels = ["phishing", "fake banking alert", "job scam", "delivery scam", "lottery scam", "safe message"];
-    const resp = await fetch(`https://api-inference.huggingface.co/models/${CONFIG.HUGGINGFACE_MODEL}`, {
+    const resp = await fetch(`https://api-inference.huggingface.co/models/${cfg.HUGGINGFACE_MODEL}`, {
       method: "POST",
       headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({ inputs: text.slice(0, 500), parameters: { candidate_labels: candidateLabels } }),

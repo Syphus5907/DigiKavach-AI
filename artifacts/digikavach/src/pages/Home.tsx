@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link2, MessageSquare, Image as ImageIcon, CheckCircle, AlertTriangle, ShieldAlert, AlertOctagon, Activity, ChevronRight, Copy, Download, ExternalLink } from "lucide-react";
+import { Link2, MessageSquare, Image as ImageIcon, CheckCircle, AlertTriangle, ShieldAlert, ShieldCheck, AlertOctagon, Activity, ChevronRight, Copy, Download, ExternalLink, X } from "lucide-react";
 import { useAnalyzeThreat } from "@workspace/api-client-react";
 import { cn, formatRiskScore } from "@/lib/utils";
 import { Gauge } from "@/components/Gauge";
@@ -51,16 +51,82 @@ export default function Home() {
     }
   };
 
+  const generateReportText = () => {
+    if (!result) return "";
+    return `====================================================
+  DigiKavach AI — Threat Analysis Report
+  Powered by SyphusLabs | Developer: Vatsal Nath
+====================================================
+
+Input Type: ${result.inputType.toUpperCase()}
+Content Analyzed: ${result.content}
+Scan Time: ${new Date(result.timestamp).toLocaleString()}
+Analysis Duration: ${result.analysisTime.toFixed(2)}s
+
+----------------------------------------------------
+  VERDICT
+----------------------------------------------------
+Threat Level:  ${result.threatLevel.toUpperCase()}
+Risk Score:    ${result.riskScore}/100
+Trust Score:   ${result.trustScore}/100
+Confidence:    ${result.confidence}%
+Scam Category: ${result.scamCategory}
+
+----------------------------------------------------
+  RED FLAGS (${result.redFlags.length})
+----------------------------------------------------
+${result.redFlags.length > 0 ? result.redFlags.map((f, i) => `  ${i + 1}. [${f.severity.toUpperCase()}] ${f.flag}`).join("\n") : "  None detected."}
+
+----------------------------------------------------
+  DETECTION PIPELINE
+----------------------------------------------------
+${result.pipeline.map(p => `  [${p.status.toUpperCase()}] ${p.name}: ${p.detail} (score: ${p.score})`).join("\n")}
+
+----------------------------------------------------
+  REASONING TREE
+----------------------------------------------------
+${result.reasoningTree.map(s => `  ${s}`).join("\n")}
+
+----------------------------------------------------
+  EXPLANATIONS
+----------------------------------------------------
+Technical: ${result.aiExplanation}
+
+Simple: ${result.simpleExplanation}
+
+Recommendation: ${result.safetyRecommendation}
+${result.safeAlternative ? `\nSafe Alternative: ${result.safeAlternative}` : ""}
+${result.googleSafeBrowsingResult ? `\nGoogle Safe Browsing: ${result.googleSafeBrowsingResult}` : ""}
+${result.scamSimulation ? `
+----------------------------------------------------
+  SCAM SIMULATION
+----------------------------------------------------
+Data Theft Risk:       ${result.scamSimulation.dataTheftRisk}
+Account Compromise:    ${result.scamSimulation.accountCompromiseRisk}
+Financial Loss Risk:   ${result.scamSimulation.financialLossRisk}
+Likely Outcome:        ${result.scamSimulation.likelyOutcome}` : ""}
+
+====================================================
+  Report to Cybercrime: https://cybercrime.gov.in
+====================================================
+`;
+  };
+
   const handleCopyReport = () => {
     if (!result) return;
-    const report = `DigiKavach AI Scan Report
-Threat Level: ${result.threatLevel.toUpperCase()} (Risk Score: ${result.riskScore}/100)
-Category: ${result.scamCategory}
-Details: ${result.simpleExplanation}
-Flags: ${result.redFlags.map(f => f.flag).join(" | ")}
-`;
-    navigator.clipboard.writeText(report);
+    navigator.clipboard.writeText(generateReportText());
     alert("Report copied to clipboard!");
+  };
+
+  const handleExportTxt = () => {
+    if (!result) return;
+    const blob = new Blob([generateReportText()], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `DigiKavach-Report-${result.id}-${result.threatLevel}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   return (
@@ -335,6 +401,13 @@ Flags: ${result.redFlags.map(f => f.flag).join(" | ")}
                     >
                       <Copy className="w-4 h-4" />
                       <span>Copy Report</span>
+                    </button>
+                    <button 
+                      onClick={handleExportTxt}
+                      className="flex items-center justify-center space-x-2 w-full py-3 rounded-xl bg-secondary hover:bg-secondary/80 text-foreground border border-border font-semibold transition-all"
+                    >
+                      <Download className="w-4 h-4" />
+                      <span>Export .txt</span>
                     </button>
                     {result.riskScore >= 50 && (
                       <button 

@@ -1,8 +1,10 @@
-# Workspace
+# DigiKavach AI — Intelligent Digital Armor Against Cyber Threats
 
 ## Overview
 
-pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
+DigiKavach AI is a production-quality cybersecurity platform by **SyphusLabs** (Developer: Vatsal Nath) that detects phishing links, scam messages, fake login pages, and malicious content using a hybrid AI + heuristic detection system.
+
+**PWA-enabled** — installable on mobile, tablet, and desktop.
 
 ## Stack
 
@@ -12,85 +14,110 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **TypeScript version**: 5.9
 - **API framework**: Express 5
 - **Database**: PostgreSQL + Drizzle ORM
+- **Frontend**: React + Vite + Tailwind CSS + Framer Motion
 - **Validation**: Zod (`zod/v4`), `drizzle-zod`
 - **API codegen**: Orval (from OpenAPI spec)
-- **Build**: esbuild (CJS bundle)
+- **Build**: esbuild (CJS bundle for API), Vite (frontend)
 
 ## Structure
 
 ```text
-artifacts-monorepo/
-├── artifacts/              # Deployable applications
-│   └── api-server/         # Express API server
-├── lib/                    # Shared libraries
-│   ├── api-spec/           # OpenAPI spec + Orval codegen config
-│   ├── api-client-react/   # Generated React Query hooks
-│   ├── api-zod/            # Generated Zod schemas from OpenAPI
-│   └── db/                 # Drizzle ORM schema + DB connection
-├── scripts/                # Utility scripts (single workspace package)
-│   └── src/                # Individual .ts scripts, run via `pnpm --filter @workspace/scripts run <script>`
-├── pnpm-workspace.yaml     # pnpm workspace (artifacts/*, lib/*, lib/integrations/*, scripts)
-├── tsconfig.base.json      # Shared TS options (composite, bundler resolution, es2022)
-├── tsconfig.json           # Root TS project references
-└── package.json            # Root package with hoisted devDeps
+/
+├── config.js                  # CENTRAL CONFIG — API keys read from env vars
+├── config.example.js          # Example config with instructions
+├── artifacts/
+│   ├── api-server/            # Express API server
+│   │   └── src/
+│   │       ├── lib/
+│   │       │   ├── detector.ts    # CORE: Hybrid threat detection engine
+│   │       │   └── logger.ts
+│   │       └── routes/
+│   │           ├── scan.ts        # /api/scan, /api/history, /api/stats, /api/feed
+│   │           └── health.ts      # /api/healthz
+│   └── digikavach/            # React + Vite frontend (PWA)
+│       ├── public/
+│       │   ├── manifest.json  # PWA manifest
+│       │   ├── sw.js          # Service worker
+│       │   └── favicon.svg    # Shield icon
+│       └── src/
+│           ├── pages/
+│           │   ├── Home.tsx       # Main scan page
+│           │   └── Dashboard.tsx  # Stats + history + live feed
+│           └── components/
+│               ├── Layout.tsx     # Nav + footer (SyphusLabs branding)
+│               └── Gauge.tsx      # Risk/trust score gauge
+├── lib/
+│   ├── api-spec/openapi.yaml  # OpenAPI 3.1 specification
+│   ├── api-client-react/      # Generated React Query hooks
+│   ├── api-zod/               # Generated Zod validation schemas
+│   └── db/                    # Drizzle ORM schema + connection
+│       └── src/schema/scans.ts   # Scans table definition
+└── package.json
 ```
 
-## TypeScript & Composite Projects
+## How to Update API Keys
 
-Every package extends `tsconfig.base.json` which sets `composite: true`. The root `tsconfig.json` lists all packages as project references. This means:
+All API keys are stored as environment variables (Secrets tab). The app reads them at runtime:
 
-- **Always typecheck from the root** — run `pnpm run typecheck` (which runs `tsc --build --emitDeclarationOnly`). This builds the full dependency graph so that cross-package imports resolve correctly. Running `tsc` inside a single package will fail if its dependencies haven't been built yet.
-- **`emitDeclarationOnly`** — we only emit `.d.ts` files during typecheck; actual JS bundling is handled by esbuild/tsx/vite...etc, not `tsc`.
-- **Project references** — when package A depends on package B, A's `tsconfig.json` must list B in its `references` array. `tsc --build` uses this to determine build order and skip up-to-date packages.
+- `GOOGLE_SAFE_BROWSING_API_KEY` — Google Safe Browsing threat intelligence
+- `HUGGINGFACE_API_KEY` — AI message classification
 
-## Root Scripts
+Both are **optional**. The app works with its built-in heuristic detection engine without any API keys.
 
-- `pnpm run build` — runs `typecheck` first, then recursively runs `build` in all packages that define it
-- `pnpm run typecheck` — runs `tsc --build --emitDeclarationOnly` using project references
+The `config.js` at the root documents these keys and `config.example.js` has setup instructions.
 
-## Packages
+## Detection Logic
 
-### `artifacts/api-server` (`@workspace/api-server`)
+Located in: `artifacts/api-server/src/lib/detector.ts`
 
-Express 5 API server. Routes live in `src/routes/` and use `@workspace/api-zod` for request and response validation and `@workspace/db` for persistence.
+### URL Analysis
+- Trusted domain whitelist (google.com always SAFE)
+- Suspicious TLD detection (.tk, .xyz, etc.)
+- HTTPS validation
+- Subdomain count analysis
+- Domain entropy (randomness detection)
+- Suspicious path keywords
+- Brand impersonation detection
 
-- Entry: `src/index.ts` — reads `PORT`, starts Express
-- App setup: `src/app.ts` — mounts CORS, JSON/urlencoded parsing, routes at `/api`
-- Routes: `src/routes/index.ts` mounts sub-routers; `src/routes/health.ts` exposes `GET /health` (full path: `/api/health`)
-- Depends on: `@workspace/db`, `@workspace/api-zod`
-- `pnpm --filter @workspace/api-server run dev` — run the dev server
-- `pnpm --filter @workspace/api-server run build` — production esbuild bundle (`dist/index.cjs`)
-- Build bundles an allowlist of deps (express, cors, pg, drizzle-orm, zod, etc.) and externalizes the rest
+### Message Analysis
+- 20+ weighted pattern groups
+- Urgency, fear tactics, credential requests, financial pressure
+- Job scam, delivery scam, banking, KYC, lottery detection
+- Category classification from pattern weights
 
-### `lib/db` (`@workspace/db`)
+### AI Layer
+- Hugging Face zero-shot classification (facebook/bart-large-mnli)
+- Classifies into: phishing, fake banking, job scam, delivery scam, lottery scam, safe
 
-Database layer using Drizzle ORM with PostgreSQL. Exports a Drizzle client instance and schema models.
+### Threat Intelligence
+- Google Safe Browsing API integration
+- Graceful fallback on failure
 
-- `src/index.ts` — creates a `Pool` + Drizzle instance, exports schema
-- `src/schema/index.ts` — barrel re-export of all models
-- `src/schema/<modelname>.ts` — table definitions with `drizzle-zod` insert schemas (no models definitions exist right now)
-- `drizzle.config.ts` — Drizzle Kit config (requires `DATABASE_URL`, automatically provided by Replit)
-- Exports: `.` (pool, db, schema), `./schema` (schema only)
+### Final Scoring
+- Combined heuristic + pattern + AI + threat intelligence scores
+- Capped at 0-100 range
+- Threat levels: safe / suspicious / scam / phishing / critical
 
-Production migrations are handled by Replit when publishing. In development, we just use `pnpm --filter @workspace/db run push`, and we fallback to `pnpm --filter @workspace/db run push-force`.
+## PWA
 
-### `lib/api-spec` (`@workspace/api-spec`)
+- `manifest.json` — app name, icons, standalone display
+- `sw.js` — service worker with cache-first strategy, offline API fallback
+- Install button in navbar (uses `beforeinstallprompt`)
+- Works on mobile, tablet, desktop
 
-Owns the OpenAPI 3.1 spec (`openapi.yaml`) and the Orval config (`orval.config.ts`). Running codegen produces output into two sibling packages:
+## Branding
 
-1. `lib/api-client-react/src/generated/` — React Query hooks + fetch client
-2. `lib/api-zod/src/generated/` — Zod schemas
+- Company: SyphusLabs
+- Developer: Vatsal Nath
+- No mention of Replit or any AI tools anywhere in the UI
+- Footer: "Made by SyphusLabs | Developer: Vatsal Nath"
 
-Run codegen: `pnpm --filter @workspace/api-spec run codegen`
+## Running
 
-### `lib/api-zod` (`@workspace/api-zod`)
+- `pnpm --filter @workspace/api-server run dev` — API server
+- `pnpm --filter @workspace/digikavach run dev` — Frontend dev server
+- `pnpm --filter @workspace/db run push` — Push DB schema
 
-Generated Zod schemas from the OpenAPI spec (e.g. `HealthCheckResponse`). Used by `api-server` for response validation.
+## Database
 
-### `lib/api-client-react` (`@workspace/api-client-react`)
-
-Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHealthCheck`, `healthCheck`).
-
-### `scripts` (`@workspace/scripts`)
-
-Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.
+Table: `scans` — stores all scan results with full analysis data including risk scores, red flags, pipeline steps, reasoning tree, and scam simulation.
