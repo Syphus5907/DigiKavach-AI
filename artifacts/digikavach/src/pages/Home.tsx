@@ -114,10 +114,14 @@ export default function Home() {
     setLoadingStep(0);
     const interval = setInterval(() => {
       setLoadingStep(prev => Math.min(prev + 1, LOADING_STEPS.length - 1));
-    }, 800);
+    }, 600);
+    const minDelay = new Promise(resolve => setTimeout(resolve, LOADING_STEPS.length * 600));
     try {
       const scanType = activeTab === "screenshot" ? "ocr" : activeTab;
-      await analyze({ data: { type: scanType, content: isDemo ? "demo" : content, demoMode: isDemo, privateMode } });
+      const [result] = await Promise.all([
+        analyze({ data: { type: scanType, content: isDemo ? "demo" : content, demoMode: isDemo, privateMode } }),
+        minDelay,
+      ]);
       if (!privateMode && !isDemo) {
         try {
           const history = JSON.parse(localStorage.getItem("dk-scan-history") || "[]");
