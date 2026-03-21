@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useTheme } from "./ThemeProvider";
 
 interface GaugeProps {
   value: number;
@@ -8,6 +9,8 @@ interface GaugeProps {
 }
 
 export function Gauge({ value, label, isTrust = false, size = "md" }: GaugeProps) {
+  const { theme } = useTheme();
+  const trackStroke = theme === "dark" ? "hsla(224, 10%, 18%, 0.6)" : "hsla(220, 14%, 88%, 0.8)";
   const dimensions = size === "sm" ? 96 : size === "lg" ? 152 : 124;
   const radius = size === "sm" ? 34 : size === "lg" ? 54 : 44;
   const strokeWidth = size === "sm" ? 5 : 6;
@@ -38,7 +41,7 @@ export function Gauge({ value, label, isTrust = false, size = "md" }: GaugeProps
       >
         <svg className="transform -rotate-90 w-full h-full" viewBox="0 0 100 100">
           <circle
-            stroke="hsla(224, 10%, 18%, 0.6)"
+            stroke={trackStroke}
             strokeWidth={strokeWidth}
             cx="50"
             cy="50"

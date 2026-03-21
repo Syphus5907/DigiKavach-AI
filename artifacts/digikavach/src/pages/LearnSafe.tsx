@@ -220,7 +220,7 @@ export default function LearnSafe() {
           >
             <button
               onClick={() => setExpandedId(expandedId === topic.id ? null : topic.id)}
-              className="w-full p-4 md:p-5 flex items-center justify-between text-left hover:bg-white/[0.02] transition-all duration-200"
+              className="w-full p-4 md:p-5 flex items-center justify-between text-left hover:bg-accent/20 transition-all duration-200"
             >
               <div className="flex items-center space-x-3">
                 <span className="text-[22px]">{topic.icon}</span>
@@ -246,7 +246,7 @@ export default function LearnSafe() {
                   transition={{ duration: 0.3, ease }}
                   className="overflow-hidden"
                 >
-                  <div className="px-4 md:px-5 pb-5 space-y-3 border-t border-white/[0.04] pt-4">
+                  <div className="px-4 md:px-5 pb-5 space-y-3 border-t border-border/40 pt-4">
                     <InfoBlock icon={Eye} title="How It Works" color="text-primary" bgColor="bg-primary/4 border-primary/8">
                       <p className="text-[13px] text-foreground/60 leading-relaxed">{topic.howItWorks}</p>
                     </InfoBlock>

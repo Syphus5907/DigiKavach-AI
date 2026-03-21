@@ -1,8 +1,9 @@
 import { Link, useLocation } from "wouter";
-import { ShieldCheck, LayoutDashboard, Download, Menu, X, ShieldAlert, Smartphone, Share, TrendingUp, BookOpen } from "lucide-react";
+import { ShieldCheck, LayoutDashboard, Download, Menu, X, ShieldAlert, Smartphone, Share, TrendingUp, BookOpen, Sun, Moon } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { useTheme } from "./ThemeProvider";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
@@ -11,6 +12,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const [showInstallPopup, setShowInstallPopup] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
   const [isStandalone, setIsStandalone] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const ua = navigator.userAgent;
@@ -61,7 +63,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col relative">
-      <header className="sticky top-0 z-50 ios-blur-bar border-b border-white/[0.06]">
+      <header className="sticky top-0 z-50 ios-blur-bar border-b border-border/40">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="flex justify-between items-center h-[56px] sm:h-[60px]">
             <Link href="/" className="flex items-center space-x-2 sm:space-x-2.5 group cursor-pointer">
@@ -74,7 +76,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </Link>
 
             <nav className="hidden md:flex items-center">
-              <div className="flex items-center bg-white/[0.04] rounded-xl p-1 border border-white/[0.04]">
+              <div className="flex items-center rounded-xl p-1 border" style={{ background: "var(--nav-pill-bg)", borderColor: "var(--nav-pill-border)" }}>
                 {navLinks.map((link) => {
                   const Icon = link.icon;
                   const isActive = location === link.href;
@@ -96,10 +98,29 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 })}
               </div>
 
+              <button
+                onClick={toggleTheme}
+                className="ml-2.5 p-2 rounded-[10px] text-muted-foreground hover:text-foreground transition-all duration-200 ios-button"
+                style={{ background: "var(--nav-pill-bg)" }}
+                aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              >
+                <AnimatePresence mode="wait" initial={false}>
+                  {theme === "dark" ? (
+                    <motion.div key="sun" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
+                      <Sun className="w-[15px] h-[15px]" />
+                    </motion.div>
+                  ) : (
+                    <motion.div key="moon" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.2 }}>
+                      <Moon className="w-[15px] h-[15px]" />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </button>
+
               {(deferredPrompt || isIOS) && !isStandalone && (
                 <button
                   onClick={deferredPrompt ? handleInstall : () => setShowInstallPopup(true)}
-                  className="ml-3 flex items-center space-x-1.5 px-3.5 py-[7px] rounded-[10px] bg-primary/10 text-primary hover:bg-primary/15 transition-all duration-200 font-medium text-[13px] ios-button"
+                  className="ml-2 flex items-center space-x-1.5 px-3.5 py-[7px] rounded-[10px] bg-primary/10 text-primary hover:bg-primary/15 transition-all duration-200 font-medium text-[13px] ios-button"
                 >
                   <Download className="w-[14px] h-[14px]" />
                   <span>Install</span>
@@ -107,13 +128,22 @@ export function Layout({ children }: { children: React.ReactNode }) {
               )}
             </nav>
 
-            <button
-              className="md:hidden p-2 text-muted-foreground hover:text-foreground rounded-xl hover:bg-white/[0.04] transition-all ios-button"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-            >
-              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
+            <div className="md:hidden flex items-center space-x-1">
+              <button
+                onClick={toggleTheme}
+                className="p-2 text-muted-foreground hover:text-foreground rounded-xl transition-all ios-button"
+                aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              >
+                {theme === "dark" ? <Sun className="w-[18px] h-[18px]" /> : <Moon className="w-[18px] h-[18px]" />}
+              </button>
+              <button
+                className="p-2 text-muted-foreground hover:text-foreground rounded-xl transition-all ios-button"
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+              >
+                {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
+            </div>
           </div>
         </div>
 
@@ -124,7 +154,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
-              className="md:hidden border-t border-white/[0.04] ios-blur-bar overflow-hidden"
+              className="md:hidden border-t border-border/30 ios-blur-bar overflow-hidden"
             >
               <div className="px-4 pt-2 pb-4 space-y-0.5">
                 {navLinks.map((link) => {
@@ -137,7 +167,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       onClick={() => setIsMobileMenuOpen(false)}
                       className={cn(
                         "flex items-center space-x-3 p-3 rounded-xl transition-all",
-                        isActive ? "bg-primary/8 text-primary" : "text-muted-foreground hover:bg-white/[0.03]"
+                        isActive ? "bg-primary/8 text-primary" : "text-muted-foreground hover:bg-accent/50"
                       )}
                     >
                       <Icon className="w-[18px] h-[18px]" />
@@ -164,7 +194,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {children}
       </main>
 
-      <footer className="border-t border-white/[0.04] py-6 sm:py-8 mt-auto">
+      <footer className="border-t border-border/30 py-6 sm:py-8 mt-auto">
         <div className="max-w-6xl mx-auto px-4 text-center">
           <p className="text-[12px] sm:text-[13px] text-muted-foreground/60 font-medium">
             Made by <span className="text-foreground/80 font-semibold">SyphusLabs</span> <span className="text-muted-foreground/30 mx-1">|</span> Developer: <span className="text-primary/60 font-medium">Vatsal Nath</span>
@@ -184,7 +214,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <div className="glass-card rounded-2xl p-5 relative overflow-hidden glow-cyan">
               <button
                 onClick={dismissPopup}
-                className="absolute top-3 right-3 p-1.5 text-muted-foreground hover:text-foreground rounded-lg hover:bg-white/[0.05] transition-all z-10 ios-button"
+                className="absolute top-3 right-3 p-1.5 text-muted-foreground hover:text-foreground rounded-lg hover:bg-accent/50 transition-all z-10 ios-button"
                 aria-label="Close install popup"
               >
                 <X className="w-3.5 h-3.5" />

@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { TrendingUp, Globe, AlertTriangle, Shield, MapPin, Calendar, BarChart3, Zap } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Cell, PieChart, Pie } from "recharts";
 import { cn } from "@/lib/utils";
+import { useTheme } from "@/components/ThemeProvider";
 
 const ease = [0.25, 0.1, 0.25, 1] as const;
 
@@ -64,17 +65,30 @@ const NEW_PATTERNS = [
   { title: "WhatsApp Investment Groups", desc: "Fake crypto/stock trading groups promising guaranteed returns of 300%+", risk: "Critical", date: "Jan 2026" },
 ];
 
-const tooltipStyle = {
-  backgroundColor: "hsla(225, 15%, 10%, 0.95)",
-  borderColor: "hsla(220, 14%, 22%, 0.3)",
-  borderRadius: "12px",
-  fontSize: "12px",
-  color: "hsl(220 20% 92%)",
-  backdropFilter: "blur(20px)",
-  boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
+const tooltipStyles = {
+  dark: {
+    backgroundColor: "hsla(225, 15%, 10%, 0.95)",
+    borderColor: "hsla(220, 14%, 22%, 0.3)",
+    borderRadius: "12px",
+    fontSize: "12px",
+    color: "hsl(220 20% 92%)",
+    backdropFilter: "blur(20px)",
+    boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
+  },
+  light: {
+    backgroundColor: "hsla(0, 0%, 100%, 0.95)",
+    borderColor: "hsla(220, 14%, 85%, 0.5)",
+    borderRadius: "12px",
+    fontSize: "12px",
+    color: "hsl(224 14% 12%)",
+    backdropFilter: "blur(20px)",
+    boxShadow: "0 4px 20px rgba(0,0,0,0.08)",
+  },
 };
 
 export default function ScamTrends() {
+  const { theme } = useTheme();
+  const tooltipStyle = tooltipStyles[theme];
   return (
     <motion.div variants={stagger} initial="initial" animate="animate" className="space-y-5">
       <motion.div variants={fadeUp}>
@@ -104,7 +118,7 @@ export default function ScamTrends() {
                 initial={{ opacity: 0, x: -8 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.1 + idx * 0.04, ease }}
-                className="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] hover:border-white/[0.08] transition-all duration-200"
+                className="flex items-center justify-between p-3 rounded-xl bg-accent/20 border border-border/40 hover:border-border/60 transition-all duration-200"
               >
                 <div className="flex items-center space-x-3">
                   <span className="text-[16px]">{scam.icon}</span>
@@ -187,7 +201,7 @@ export default function ScamTrends() {
                 initial={{ opacity: 0, x: -8 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.15 + idx * 0.04, ease }}
-                className="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/[0.04]"
+                className="flex items-center justify-between p-3 rounded-xl bg-accent/20 border border-border/40"
               >
                 <div className="flex items-center space-x-2.5">
                   <div className={cn(
@@ -225,7 +239,7 @@ export default function ScamTrends() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 + idx * 0.05, ease }}
-              className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.04] hover:border-white/[0.08] transition-all duration-200"
+              className="p-4 rounded-xl bg-accent/20 border border-border/40 hover:border-border/60 transition-all duration-200"
             >
               <div className="flex items-center justify-between mb-2">
                 <span className={cn(

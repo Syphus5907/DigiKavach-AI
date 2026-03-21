@@ -49,8 +49,9 @@ DigiKavach AI is a production-quality cybersecurity platform by **SyphusLabs** (
 │           │   ├── ScamTrends.tsx # Trending scams, charts, regional hotspots
 │           │   └── LearnSafe.tsx  # Educational module (8 scam types)
 │           └── components/
-│               ├── Layout.tsx     # Nav + footer (SyphusLabs branding)
-│               └── Gauge.tsx      # Risk/trust score gauge
+│               ├── Layout.tsx        # Nav + footer + theme toggle (SyphusLabs branding)
+│               ├── ThemeProvider.tsx  # Dark/light mode context + localStorage persistence
+│               └── Gauge.tsx         # Risk/trust score gauge
 ├── lib/
 │   ├── api-spec/openapi.yaml  # OpenAPI 3.1 specification
 │   ├── api-client-react/      # Generated React Query hooks
@@ -95,9 +96,18 @@ DigiKavach AI is a production-quality cybersecurity platform by **SyphusLabs** (
 - Three sections per topic: How It Works, Warning Signs, How to Stay Safe
 - Cybercrime reporting information (helpline 1930)
 
+### Dark/Light Mode
+- Toggle button in navbar (Sun/Moon icons with animated transitions)
+- Persisted in localStorage (`dk-theme` key)
+- Defaults to dark mode
+- CSS custom properties for all theme-aware colors (glass cards, blur bars, borders)
+- Recharts tooltips dynamically styled per theme
+- Smooth 0.3s transition on background/text color changes
+- Theme-aware glass-card, ios-blur-bar, and glow effects via CSS variables
+
 ### PWA
 - manifest.json — app name, icons, standalone display
-- sw.js — service worker with cache-first strategy, offline API fallback
+- sw.js — service worker with network-first strategy (cache v3), offline API fallback
 - Install popup auto-appears after 3s (iOS/Android aware)
 - Install button in navbar (uses beforeinstallprompt)
 - Dismissal stored in sessionStorage

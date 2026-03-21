@@ -6,6 +6,7 @@ import { cn, formatRiskScore } from "@/lib/utils";
 import { useState } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
+import { useTheme } from "@/components/ThemeProvider";
 
 const ease = [0.25, 0.1, 0.25, 1] as const;
 
@@ -19,12 +20,22 @@ const stagger = {
   animate: { transition: { staggerChildren: 0.05 } }
 };
 
-const tooltipStyle = {
-  backgroundColor: "hsla(225, 15%, 10%, 0.95)",
-  borderColor: "hsla(220, 14%, 22%, 0.3)",
-  borderRadius: "12px",
-  fontSize: "12px",
-  color: "hsl(220 20% 92%)",
+const tooltipStyles = {
+  dark: {
+    backgroundColor: "hsla(225, 15%, 10%, 0.95)",
+    borderColor: "hsla(220, 14%, 22%, 0.3)",
+    borderRadius: "12px",
+    fontSize: "12px",
+    color: "hsl(220 20% 92%)",
+  },
+  light: {
+    backgroundColor: "hsla(0, 0%, 100%, 0.95)",
+    borderColor: "hsla(220, 14%, 85%, 0.5)",
+    borderRadius: "12px",
+    fontSize: "12px",
+    color: "hsl(224 14% 12%)",
+    boxShadow: "0 4px 20px rgba(0,0,0,0.08)",
+  },
 };
 
 export default function Dashboard() {
@@ -33,6 +44,8 @@ export default function Dashboard() {
   const { data: feed } = useGetLiveThreatFeed();
   const { mutateAsync: deleteScan, isPending: isDeleting } = useDeleteScanRecord();
   const [searchTerm, setSearchTerm] = useState("");
+  const { theme } = useTheme();
+  const tooltipStyle = tooltipStyles[theme];
 
   const handleDelete = async (id: number) => {
     if (confirm("Delete this scan record?")) {
@@ -132,7 +145,7 @@ export default function Dashboard() {
                   initial={{ opacity: 0, x: -8 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: idx * 0.03, ease }}
-                  className="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] hover:border-white/[0.08] transition-all duration-200"
+                  className="flex items-center justify-between p-3 rounded-xl bg-accent/20 border border-border/40 hover:border-border/60 transition-all duration-200"
                 >
                   <div className="flex flex-col min-w-0 flex-1 mr-3">
                     <span className="text-[13px] font-medium text-foreground/80 truncate">{item.content}</span>
@@ -165,14 +178,14 @@ export default function Dashboard() {
               placeholder="Search..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-white/[0.02] border border-white/[0.06] rounded-xl py-2 pl-9 pr-4 text-[13px] focus:outline-none transition-all placeholder:text-muted-foreground/30 ios-input"
+              className="w-full bg-accent/20 border border-border/50 rounded-xl py-2 pl-9 pr-4 text-[13px] focus:outline-none transition-all placeholder:text-muted-foreground/30 ios-input"
             />
           </div>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-[13px]">
-            <thead className="text-[10px] text-muted-foreground/40 border-b border-white/[0.04] uppercase tracking-wider">
+            <thead className="text-[10px] text-muted-foreground/40 border-b border-border/40 uppercase tracking-wider">
               <tr>
                 <th className="pb-3 font-medium px-3">Time</th>
                 <th className="pb-3 font-medium px-3">Content</th>
@@ -181,9 +194,9 @@ export default function Dashboard() {
                 <th className="pb-3 font-medium px-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.03]">
+            <tbody className="divide-y divide-border/30">
               {filteredHistory?.map((record) => (
-                <tr key={record.id} className="hover:bg-white/[0.02] transition-colors">
+                <tr key={record.id} className="hover:bg-accent/20 transition-colors">
                   <td className="py-3 px-3 text-[12px] text-muted-foreground/50 whitespace-nowrap">{format(new Date(record.timestamp), "MMM d, HH:mm")}</td>
                   <td className="py-3 px-3 max-w-[140px] md:max-w-[220px] truncate text-foreground/70" title={record.content}>{record.content}</td>
                   <td className="py-3 px-3 hidden md:table-cell">

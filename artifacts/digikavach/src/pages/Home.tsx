@@ -331,7 +331,7 @@ Report to Cybercrime: https://cybercrime.gov.in | Helpline: 1930
 
               <div className="relative p-5 md:p-7">
                 <div className="flex items-center justify-between mb-5">
-                  <div className="flex bg-white/[0.03] rounded-xl p-0.5 border border-white/[0.04]">
+                  <div className="flex bg-accent/30 rounded-xl p-0.5 border border-border/40">
                     {TABS.map((tab) => (
                       <button
                         key={tab.id}
@@ -355,7 +355,7 @@ Report to Cybercrime: https://cybercrime.gov.in | Helpline: 1930
                       "flex items-center space-x-1.5 px-3 py-2 rounded-[10px] text-[12px] font-medium transition-all duration-200 ios-button border",
                       privateMode
                         ? "bg-success/8 text-success border-success/15"
-                        : "bg-white/[0.03] text-muted-foreground border-white/[0.04] hover:text-foreground"
+                        : "bg-accent/30 text-muted-foreground border-border/40 hover:text-foreground"
                     )}
                     title={privateMode ? "Private mode ON" : "Private mode OFF"}
                   >
@@ -390,7 +390,7 @@ Report to Cybercrime: https://cybercrime.gov.in | Helpline: 1930
                       {!imagePreview ? (
                         <button
                           onClick={() => fileInputRef.current?.click()}
-                          className="w-full h-36 border border-dashed border-white/[0.08] rounded-xl flex flex-col items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/20 transition-all duration-300 ios-button"
+                          className="w-full h-36 border border-dashed border-border/60 rounded-xl flex flex-col items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/20 transition-all duration-300 ios-button"
                         >
                           <Upload className="w-7 h-7 mb-2 opacity-60" />
                           <span className="text-[13px] font-medium">Upload Screenshot</span>
@@ -398,11 +398,11 @@ Report to Cybercrime: https://cybercrime.gov.in | Helpline: 1930
                         </button>
                       ) : (
                         <div className="space-y-3">
-                          <div className="relative rounded-xl overflow-hidden border border-white/[0.06]">
-                            <img src={imagePreview} alt="Screenshot" className="w-full max-h-48 object-contain bg-black/20" />
+                          <div className="relative rounded-xl overflow-hidden border border-border/50">
+                            <img src={imagePreview} alt="Screenshot" className="w-full max-h-48 object-contain bg-muted/50" />
                             <button
                               onClick={() => { setImagePreview(null); setOcrText(""); setContent(""); }}
-                              className="absolute top-2 right-2 p-1.5 bg-black/50 backdrop-blur-xl rounded-lg text-white/70 hover:text-white ios-button"
+                              className="absolute top-2 right-2 p-1.5 bg-muted/80 backdrop-blur-xl rounded-lg text-white/70 hover:text-white ios-button"
                               aria-label="Remove image"
                             >
                               <X className="w-3.5 h-3.5" />
@@ -414,13 +414,13 @@ Report to Cybercrime: https://cybercrime.gov.in | Helpline: 1930
                                 <div className="w-3.5 h-3.5 border-[1.5px] border-primary/30 border-t-primary rounded-full animate-spin" />
                                 <span className="text-[12px] text-primary font-medium">Extracting text... {ocrProgress}%</span>
                               </div>
-                              <div className="w-full h-1 bg-white/[0.04] rounded-full overflow-hidden">
+                              <div className="w-full h-1 bg-accent/30 rounded-full overflow-hidden">
                                 <div className="h-full bg-primary rounded-full transition-all duration-300" style={{ width: `${ocrProgress}%` }} />
                               </div>
                             </div>
                           )}
                           {ocrText && !isOcrRunning && (
-                            <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.04]">
+                            <div className="p-3 rounded-xl bg-accent/20 border border-border/40">
                               <p className="text-[10px] uppercase tracking-widest text-muted-foreground/60 font-semibold mb-1.5">Extracted Text</p>
                               <p className="text-[13px] text-foreground/70 leading-relaxed whitespace-pre-wrap max-h-28 overflow-y-auto">{ocrText}</p>
                             </div>
@@ -433,7 +433,7 @@ Report to Cybercrime: https://cybercrime.gov.in | Helpline: 1930
                       value={content}
                       onChange={(e) => setContent(e.target.value)}
                       placeholder={TABS.find(t => t.id === activeTab)?.placeholder}
-                      className="w-full h-28 md:h-32 bg-white/[0.02] border border-white/[0.06] rounded-xl p-4 text-foreground placeholder:text-muted-foreground/40 focus:outline-none transition-all resize-none text-[15px] leading-relaxed ios-input"
+                      className="w-full h-28 md:h-32 bg-accent/20 border border-border/50 rounded-xl p-4 text-foreground placeholder:text-muted-foreground/40 focus:outline-none transition-all resize-none text-[15px] leading-relaxed ios-input"
                     />
                   )}
 
@@ -458,7 +458,7 @@ Report to Cybercrime: https://cybercrime.gov.in | Helpline: 1930
                     <button
                       onClick={() => handleScan(true)}
                       disabled={isPending}
-                      className="w-full sm:w-auto px-5 py-3 rounded-xl font-medium text-[14px] bg-white/[0.04] text-foreground/80 hover:bg-white/[0.06] border border-white/[0.06] transition-all duration-200 ios-button"
+                      className="w-full sm:w-auto px-5 py-3 rounded-xl font-medium text-[14px] bg-accent/30 text-foreground/80 hover:bg-accent/40 border border-border/50 transition-all duration-200 ios-button"
                     >
                       Try Demo
                     </button>
@@ -481,7 +481,7 @@ Report to Cybercrime: https://cybercrime.gov.in | Helpline: 1930
                     </div>
                     <div className="mt-4 flex space-x-1">
                       {LOADING_STEPS.map((_, i) => (
-                        <div key={i} className={cn("w-7 h-[3px] rounded-full transition-all duration-500", i <= loadingStep ? "bg-primary" : "bg-white/[0.06]")} />
+                        <div key={i} className={cn("w-7 h-[3px] rounded-full transition-all duration-500", i <= loadingStep ? "bg-primary" : "bg-accent/40")} />
                       ))}
                     </div>
                   </motion.div>
@@ -514,7 +514,7 @@ Report to Cybercrime: https://cybercrime.gov.in | Helpline: 1930
                         <motion.h2 initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15, ease }} className={cn("text-3xl md:text-4xl font-display font-extrabold capitalize tracking-tight", getThreatColor())}>
                           {result.threatLevel}
                         </motion.h2>
-                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className={cn("inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg mt-2 text-[11px] font-semibold border", getThreatBorder(), "bg-white/[0.02]")}>
+                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className={cn("inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg mt-2 text-[11px] font-semibold border", getThreatBorder(), "bg-accent/20")}>
                           <Activity className={cn("w-3 h-3", getThreatColor())} />
                           <span className="text-foreground/80">{result.scamCategory}</span>
                         </motion.div>
@@ -534,7 +534,7 @@ Report to Cybercrime: https://cybercrime.gov.in | Helpline: 1930
                     <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="text-[15px] md:text-[16px] text-foreground/80 font-medium leading-relaxed mt-4">
                       {result.simpleExplanation}
                     </motion.p>
-                    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className={cn("mt-5 p-4 rounded-xl border", getThreatBorder(), "bg-white/[0.02]")}>
+                    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className={cn("mt-5 p-4 rounded-xl border", getThreatBorder(), "bg-accent/20")}>
                       <p className="font-semibold text-[13px] flex items-center space-x-2 text-foreground/90">
                         <ShieldAlert className={cn("w-3.5 h-3.5", getThreatColor())} />
                         <span>Recommendation</span>
@@ -552,7 +552,7 @@ Report to Cybercrime: https://cybercrime.gov.in | Helpline: 1930
 
                 <motion.div variants={fadeUp} className="glass-card rounded-2xl p-5 flex flex-col items-center justify-center space-y-5">
                   <Gauge value={result.riskScore} label="Risk Score" />
-                  <div className="w-full h-px bg-white/[0.04]" />
+                  <div className="w-full h-px bg-accent/30" />
                   <Gauge value={result.trustScore} label="Trust Score" isTrust />
                   <span className="text-[11px] text-muted-foreground/50">Confidence: <span className="text-foreground/70 font-semibold">{result.confidence}%</span></span>
                 </motion.div>
@@ -571,7 +571,7 @@ Report to Cybercrime: https://cybercrime.gov.in | Helpline: 1930
                       <span key={tag} className="px-2 py-0.5 rounded-md bg-destructive/8 border border-destructive/12 text-destructive text-[10px] font-semibold uppercase tracking-wider">{tag}</span>
                     ))}
                   </div>
-                  <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.04] text-[13px] leading-relaxed max-h-36 overflow-y-auto">
+                  <div className="p-3.5 rounded-xl bg-accent/20 border border-border/40 text-[13px] leading-relaxed max-h-36 overflow-y-auto">
                     {highlighted.parts}
                   </div>
                 </motion.div>
@@ -593,7 +593,7 @@ Report to Cybercrime: https://cybercrime.gov.in | Helpline: 1930
                   ) : (
                     <div className="space-y-2 max-h-[280px] overflow-y-auto pr-1">
                       {result.redFlags.map((flag, idx) => (
-                        <motion.div initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 + idx * 0.05, ease }} key={idx} className={cn("flex items-start space-x-2.5 p-3 rounded-xl border transition-colors", flag.severity === "critical" ? "bg-destructive/4 border-destructive/12" : flag.severity === "high" ? "bg-orange-500/4 border-orange-500/12" : flag.severity === "medium" ? "bg-warning/4 border-warning/12" : "bg-white/[0.02] border-white/[0.04]")}>
+                        <motion.div initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 + idx * 0.05, ease }} key={idx} className={cn("flex items-start space-x-2.5 p-3 rounded-xl border transition-colors", flag.severity === "critical" ? "bg-destructive/4 border-destructive/12" : flag.severity === "high" ? "bg-orange-500/4 border-orange-500/12" : flag.severity === "medium" ? "bg-warning/4 border-warning/12" : "bg-accent/20 border-border/40")}>
                           <div className={cn("w-1.5 h-1.5 mt-1.5 rounded-full shrink-0", flag.severity === "critical" ? "bg-destructive" : flag.severity === "high" ? "bg-orange-400" : flag.severity === "medium" ? "bg-warning" : "bg-primary")} />
                           <div>
                             <span className="text-[13px] text-foreground/80 leading-snug">{flag.flag}</span>
@@ -612,7 +612,7 @@ Report to Cybercrime: https://cybercrime.gov.in | Helpline: 1930
                     </div>
                     Detection Pipeline
                   </h3>
-                  <div className="flex-1 bg-white/[0.015] rounded-xl p-3.5 border border-white/[0.04] font-mono text-[11px] overflow-y-auto max-h-[280px]">
+                  <div className="flex-1 bg-accent/15 rounded-xl p-3.5 border border-border/40 font-mono text-[11px] overflow-y-auto max-h-[280px]">
                     <div className="text-primary/40 mb-2.5 text-[9px] uppercase tracking-[0.2em] font-sans font-semibold">Pipeline</div>
                     {result.pipeline.map((step, idx) => (
                       <motion.div key={idx} className="mb-2 flex items-start" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 + idx * 0.06 }}>
@@ -621,7 +621,7 @@ Report to Cybercrime: https://cybercrime.gov.in | Helpline: 1930
                         <span className="text-foreground/60 ml-1">{step.detail}</span>
                       </motion.div>
                     ))}
-                    <div className="text-primary/40 mt-4 mb-2.5 text-[9px] uppercase tracking-[0.2em] font-sans font-semibold border-t border-white/[0.04] pt-3">Reasoning</div>
+                    <div className="text-primary/40 mt-4 mb-2.5 text-[9px] uppercase tracking-[0.2em] font-sans font-semibold border-t border-border/40 pt-3">Reasoning</div>
                     {result.reasoningTree.map((step, idx) => (
                       <motion.div key={idx} className="text-foreground/50 mb-1 pl-2 border-l border-primary/10" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 + idx * 0.03 }}>
                         {step}
@@ -687,9 +687,9 @@ Report to Cybercrime: https://cybercrime.gov.in | Helpline: 1930
 
       <AnimatePresence>
         {showReportDialog && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 flex items-center justify-center p-5 bg-black/50 backdrop-blur-xl" onClick={() => setShowReportDialog(false)}>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 flex items-center justify-center p-5 bg-muted/80 backdrop-blur-xl" onClick={() => setShowReportDialog(false)}>
             <motion.div initial={{ opacity: 0, scale: 0.95, y: 16 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ type: "spring", stiffness: 400, damping: 30 }} className="glass-card p-6 rounded-2xl max-w-md w-full relative glow-red" onClick={(e) => e.stopPropagation()}>
-              <button onClick={() => setShowReportDialog(false)} className="absolute top-4 right-4 p-1.5 text-muted-foreground hover:text-foreground rounded-lg hover:bg-white/[0.04] transition-all ios-button" aria-label="Close">
+              <button onClick={() => setShowReportDialog(false)} className="absolute top-4 right-4 p-1.5 text-muted-foreground hover:text-foreground rounded-lg hover:bg-accent/30 transition-all ios-button" aria-label="Close">
                 <X className="w-3.5 h-3.5" />
               </button>
               <h2 className="text-[17px] font-display font-bold text-destructive flex items-center mb-3">
@@ -706,7 +706,7 @@ Report to Cybercrime: https://cybercrime.gov.in | Helpline: 1930
                 ))}
               </div>
               <div className="flex gap-2.5">
-                <button onClick={() => { handleCopyReport(); setShowReportDialog(false); }} className="flex-1 py-2.5 bg-white/[0.04] rounded-xl font-medium border border-white/[0.06] text-[13px] text-foreground transition-all ios-button hover:bg-white/[0.06]">
+                <button onClick={() => { handleCopyReport(); setShowReportDialog(false); }} className="flex-1 py-2.5 bg-accent/30 rounded-xl font-medium border border-border/50 text-[13px] text-foreground transition-all ios-button hover:bg-accent/40">
                   Copy & Close
                 </button>
                 <a href="https://cybercrime.gov.in" target="_blank" rel="noreferrer" className="flex-1 py-2.5 bg-primary text-white rounded-xl font-semibold text-[13px] text-center shadow-lg shadow-primary/15 ios-button">
@@ -723,7 +723,7 @@ Report to Cybercrime: https://cybercrime.gov.in | Helpline: 1930
 
 function ActionBtn({ icon: Icon, label, onClick }: { icon: any; label: string; onClick: () => void }) {
   return (
-    <button onClick={onClick} className="flex items-center justify-center space-x-1.5 flex-1 lg:w-full py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] text-foreground/80 border border-white/[0.05] font-medium text-[13px] transition-all duration-200 ios-button">
+    <button onClick={onClick} className="flex items-center justify-center space-x-1.5 flex-1 lg:w-full py-2.5 rounded-xl bg-accent/30 hover:bg-accent/40 text-foreground/80 border border-border/40 font-medium text-[13px] transition-all duration-200 ios-button">
       <Icon className="w-3.5 h-3.5" />
       <span>{label}</span>
     </button>
