@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useTheme } from "./ThemeProvider";
+import { Onboarding } from "./Onboarding";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
@@ -193,6 +194,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <main className="flex-1 max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 w-full">
         {children}
       </main>
+
+      <Onboarding />
 
       <footer className="border-t border-border/30 py-6 sm:py-8 mt-auto">
         <div className="max-w-6xl mx-auto px-4 text-center">
