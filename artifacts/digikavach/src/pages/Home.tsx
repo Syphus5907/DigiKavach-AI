@@ -1,6 +1,6 @@
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link2, MessageSquare, Image as ImageIcon, CheckCircle, AlertTriangle, ShieldAlert, ShieldCheck, AlertOctagon, Activity, ChevronLeft, Copy, Download, ExternalLink, X, Zap, Brain, Eye, Lock, Wallet, User, Upload, FileText, EyeOff } from "lucide-react";
+import { Link2, MessageSquare, Image as ImageIcon, CheckCircle, AlertTriangle, ShieldAlert, ShieldCheck, AlertOctagon, Activity, ChevronLeft, Copy, Download, ExternalLink, X, Zap, Brain, Eye, Lock, Wallet, User, Upload, FileText, EyeOff, Clipboard, Share2, TrendingUp } from "lucide-react";
 import { useAnalyzeThreat } from "@workspace/api-client-react";
 import { cn, formatRiskScore } from "@/lib/utils";
 import { Gauge } from "@/components/Gauge";
@@ -65,8 +65,48 @@ export default function Home() {
   const [ocrProgress, setOcrProgress] = useState(0);
   const [isOcrRunning, setIsOcrRunning] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [copied, setCopied] = useState(false);
+  const [shared, setShared] = useState(false);
+  const [liveStats, setLiveStats] = useState({ totalScans: 0, threats: 0 });
 
   const { mutateAsync: analyze, isPending, data: result, reset } = useAnalyzeThreat();
+
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}api/stats`.replace(/\/\//g, "/"))
+      .then(r => r.json())
+      .then(d => setLiveStats({ totalScans: d.totalScans || 0, threats: d.threatsDetected || 0 }))
+      .catch(() => {});
+  }, [result]);
+
+  const handlePasteFromClipboard = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (text) setContent(text);
+    } catch {
+      /* clipboard permission denied */
+    }
+  };
+
+  const handleShareResult = async () => {
+    if (!result) return;
+    const shareText = `DigiKavach AI Alert\n\nThreat Level: ${result.threatLevel.toUpperCase()}\nRisk Score: ${result.riskScore}/100\nCategory: ${result.scamCategory}\n\n${result.simpleExplanation}\n\nContent Scanned: ${result.content.substring(0, 120)}...\n\nStay safe! Scan suspicious content at DigiKavach.AI\nReport to: cybercrime.gov.in | Helpline: 1930`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "DigiKavach AI — Threat Alert", text: shareText });
+        setShared(true);
+        setTimeout(() => setShared(false), 2000);
+        return;
+      } catch (err: any) {
+        if (err?.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(shareText);
+      setShared(true);
+      setTimeout(() => setShared(false), 2000);
+    } catch {}
+  
+  };
 
   const handleImageUpload = useCallback(async (file: File) => {
     if (!file.type.startsWith("image/")) return;
@@ -402,6 +442,20 @@ Report to Cybercrime: https://cybercrime.gov.in | Helpline: 1930
                   )}
                 </AnimatePresence>
 
+                {liveStats.totalScans > 0 && (
+                  <div className="flex items-center justify-center gap-4 mb-4 text-[11px] text-muted-foreground/50 font-medium">
+                    <span className="flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
+                      <span className="text-foreground/50 font-semibold">{liveStats.totalScans.toLocaleString()}</span> scans performed
+                    </span>
+                    <span className="w-px h-3 bg-border/40" />
+                    <span className="flex items-center gap-1.5">
+                      <TrendingUp className="w-3 h-3 text-destructive/60" />
+                      <span className="text-foreground/50 font-semibold">{liveStats.threats.toLocaleString()}</span> threats blocked
+                    </span>
+                  </div>
+                )}
+
                 <div className="space-y-4">
                   {activeTab === "screenshot" ? (
                     <div className="space-y-3">
@@ -448,12 +502,23 @@ Report to Cybercrime: https://cybercrime.gov.in | Helpline: 1930
                       )}
                     </div>
                   ) : (
-                    <textarea
-                      value={content}
-                      onChange={(e) => setContent(e.target.value)}
-                      placeholder={TABS.find(t => t.id === activeTab)?.placeholder}
-                      className="w-full h-28 md:h-32 bg-accent/20 border border-border/50 rounded-xl p-4 text-foreground placeholder:text-muted-foreground/40 focus:outline-none transition-all resize-none text-[15px] leading-relaxed ios-input"
-                    />
+                    <div className="relative">
+                      <textarea
+                        value={content}
+                        onChange={(e) => setContent(e.target.value)}
+                        placeholder={TABS.find(t => t.id === activeTab)?.placeholder}
+                        className="w-full h-28 md:h-32 bg-accent/20 border border-border/50 rounded-xl p-4 pr-12 text-foreground placeholder:text-muted-foreground/40 focus:outline-none transition-all resize-none text-[15px] leading-relaxed ios-input"
+                      />
+                      {!content && (
+                        <button
+                          onClick={handlePasteFromClipboard}
+                          className="absolute top-3 right-3 p-2 rounded-lg bg-accent/40 hover:bg-primary/15 text-muted-foreground hover:text-primary border border-border/40 transition-all duration-200 ios-button"
+                          title="Paste from clipboard"
+                        >
+                          <Clipboard className="w-4 h-4" />
+                        </button>
+                      )}
+                    </div>
                   )}
 
                   <div className="flex flex-col sm:flex-row items-center gap-2.5">
@@ -596,6 +661,45 @@ Report to Cybercrime: https://cybercrime.gov.in | Helpline: 1930
                 </motion.div>
               )}
 
+              {result.redFlags.length > 0 && (
+                <motion.div variants={fadeUp} className="glass-card rounded-2xl p-5">
+                  <h3 className="text-[14px] font-display font-bold mb-4 flex items-center text-foreground">
+                    <div className="w-7 h-7 rounded-[10px] bg-primary/8 border border-primary/12 flex items-center justify-center mr-2.5">
+                      <Activity className="w-3.5 h-3.5 text-primary" />
+                    </div>
+                    Threat Breakdown
+                  </h3>
+                  <div className="space-y-2.5">
+                    {(() => {
+                      const cats: Record<string, { count: number; maxSeverity: string }> = {};
+                      result.redFlags.forEach(f => {
+                        const tag = f.flag.split("(")[0].trim();
+                        if (!cats[tag]) cats[tag] = { count: 0, maxSeverity: f.severity };
+                        cats[tag].count++;
+                        if (["critical","high","medium","low"].indexOf(f.severity) < ["critical","high","medium","low"].indexOf(cats[tag].maxSeverity)) cats[tag].maxSeverity = f.severity;
+                      });
+                      const maxCount = Math.max(...Object.values(cats).map(c => c.count));
+                      return Object.entries(cats).slice(0, 6).map(([tag, info], idx) => (
+                        <motion.div key={tag} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + idx * 0.05 }} className="space-y-1">
+                          <div className="flex items-center justify-between text-[11px]">
+                            <span className="text-foreground/70 font-medium truncate max-w-[80%]">{tag}</span>
+                            <span className={cn("font-bold uppercase text-[9px] tracking-wider", info.maxSeverity === "critical" ? "text-destructive" : info.maxSeverity === "high" ? "text-orange-400" : info.maxSeverity === "medium" ? "text-warning" : "text-primary")}>{info.maxSeverity}</span>
+                          </div>
+                          <div className="w-full h-2 bg-accent/30 rounded-full overflow-hidden">
+                            <motion.div
+                              initial={{ width: 0 }}
+                              animate={{ width: `${(info.count / maxCount) * 100}%` }}
+                              transition={{ delay: 0.3 + idx * 0.08, duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+                              className={cn("h-full rounded-full", info.maxSeverity === "critical" ? "bg-destructive" : info.maxSeverity === "high" ? "bg-orange-400" : info.maxSeverity === "medium" ? "bg-warning" : "bg-primary")}
+                            />
+                          </div>
+                        </motion.div>
+                      ));
+                    })()}
+                  </div>
+                </motion.div>
+              )}
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <motion.div variants={fadeUp} className="glass-card rounded-2xl p-5">
                   <h3 className="text-[14px] font-display font-bold mb-4 flex items-center text-foreground">
@@ -690,6 +794,10 @@ Report to Cybercrime: https://cybercrime.gov.in | Helpline: 1930
                     <ActionBtn icon={Copy} label="Copy" onClick={handleCopyReport} />
                     <ActionBtn icon={FileText} label=".txt" onClick={handleExportTxt} />
                     <ActionBtn icon={Download} label="PDF" onClick={handleExportPdf} />
+                    <button onClick={handleShareResult} className="flex items-center justify-center space-x-1.5 flex-1 lg:w-full py-2.5 rounded-xl bg-primary/8 text-primary border border-primary/12 hover:bg-primary hover:text-white font-semibold text-[13px] transition-all duration-200 ios-button">
+                      <Share2 className="w-3.5 h-3.5" />
+                      <span>{shared ? "Shared!" : "Share"}</span>
+                    </button>
                     {result.riskScore >= 50 && (
                       <button onClick={() => setShowReportDialog(true)} className="flex items-center justify-center space-x-1.5 flex-1 lg:w-full py-2.5 rounded-xl bg-destructive/8 text-destructive border border-destructive/12 hover:bg-destructive hover:text-white font-semibold text-[13px] transition-all duration-200 ios-button">
                         <ShieldAlert className="w-3.5 h-3.5" />

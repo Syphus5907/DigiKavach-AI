@@ -80,7 +80,15 @@ DigiKavach AI is a production-quality cybersecurity platform by **SyphusLabs** (
 - Copy report to clipboard
 - Export as .txt file
 - Export as dark-themed PDF (jsPDF)
+- Share warning (Web Share API with clipboard fallback) — warn others about threats
 - Report to cybercrime portal (cybercrime.gov.in) dialog
+
+### UX Enhancements
+- Paste from clipboard button (one-click paste for URLs/messages)
+- Live stats ticker on home page (total scans and threats blocked)
+- Threat category breakdown visualization (animated colored bars in scan results)
+- Minimum scan animation time (3.6s) so loading feels thorough and credible
+- OCR: eng+hin languages, PSM mode 6, text cleaning for better screenshot analysis
 
 ### Scam Trends Dashboard (/trends)
 - Quick stat cards (Active Threats, Monthly Change, States Affected, Blocked Today)
@@ -135,14 +143,19 @@ Located in: `artifacts/api-server/src/lib/detector.ts`
 - Brand impersonation detection
 
 ### Message Analysis
-- 20+ weighted pattern groups
+- 35+ weighted pattern groups
 - Urgency, fear tactics, credential requests, financial pressure
 - Job scam, delivery scam, banking, KYC, lottery detection
+- APK/malware file detection, RTO/government impersonation
+- Legal threats, fake fines/penalties, fake evidence claims
+- Utility scams, customs scams, investment/trading scams
+- Grammar quality scoring (broken English detection)
 - Category classification from pattern weights
 
 ### AI Layer
 - Hugging Face zero-shot classification (facebook/bart-large-mnli)
-- Classifies into: phishing, fake banking, job scam, delivery scam, lottery scam, safe
+- Endpoint: router.huggingface.co (new API)
+- Classifies into: phishing, fake banking, job scam, delivery scam, lottery scam, government impersonation, malware threat, financial fraud, identity theft, safe
 
 ### Threat Intelligence
 - Google Safe Browsing API integration
