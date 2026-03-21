@@ -28,11 +28,18 @@ const SUSPICIOUS_PATTERNS = [
   { pattern: /\b(kyc|pan card|aadhaar|aadhar|identity verification)\b/gi, tag: "KYC/Identity" },
   { pattern: /\b(won|winner|lottery|prize|reward|congratulations|lucky draw|jackpot)\b/gi, tag: "Prize/Lottery" },
   { pattern: /\b(blocked|suspended|deactivated|frozen|terminated|closed)\b/gi, tag: "Account Threat" },
-  { pattern: /\b(click here|click below|tap here|open link|visit link)\b/gi, tag: "Click Bait" },
+  { pattern: /\b(click here|click below|tap here|open link|visit link|click and open)\b/gi, tag: "Click Bait" },
   { pattern: /\b(transfer|payment|pay now|send money|upi|gpay|phonepe|paytm)\b/gi, tag: "Payment Request" },
   { pattern: /\b(delivery|courier|package|shipment|parcel|order)\b/gi, tag: "Delivery Scam" },
   { pattern: /\b(job|hiring|salary|income|earn|work from home|part.?time)\b/gi, tag: "Job Scam" },
   { pattern: /https?:\/\/[^\s]+/gi, tag: "Suspicious Link" },
+  { pattern: /\.apk\b/gi, tag: "Malware/APK" },
+  { pattern: /\b(download.{0,15}(apk|app|application))\b/gi, tag: "Malware Download" },
+  { pattern: /\b(rto|traffic.?(violation|challan|fine|police)|e.?challan)\b/gi, tag: "Govt Impersonation" },
+  { pattern: /\b(fine.{0,8}(amount|rs|₹|\d)|challan|penalty)\b/gi, tag: "Fake Fine/Penalty" },
+  { pattern: /\b(avoid.{0,10}(legal|arrest|action|fir)|legal action|fir|arrest|warrant|court)\b/gi, tag: "Legal Threat" },
+  { pattern: /\b(cctv|captured|recorded|evidence|footage)\b/gi, tag: "Fake Evidence" },
+  { pattern: /\b(vehicle.?owner|dear.?vehicle)\b/gi, tag: "Impersonation" },
 ];
 
 const ease = [0.25, 0.1, 0.25, 1] as const;
@@ -73,16 +80,24 @@ export default function Home() {
 
       let worker: Awaited<ReturnType<typeof createWorker>> | null = null;
       try {
-        worker = await createWorker("eng", 1, {
+        worker = await createWorker("eng+hin", 1, {
           logger: (m: any) => {
             if (m.status === "recognizing text") {
               setOcrProgress(Math.round(m.progress * 100));
             }
           },
         });
+        await worker.setParameters({
+          tessedit_pageseg_mode: "6" as any,
+        });
         const { data } = await worker.recognize(dataUrl);
-        setOcrText(data.text);
-        setContent(data.text);
+        const cleaned = data.text
+          .replace(/\r\n/g, "\n")
+          .replace(/\n{3,}/g, "\n\n")
+          .replace(/[|}{[\]]/g, "")
+          .trim();
+        setOcrText(cleaned);
+        setContent(cleaned);
       } catch (err) {
         console.error("OCR failed:", err);
         setOcrText("Failed to extract text. Please try pasting the text manually.");
