@@ -203,15 +203,24 @@ async function runHuggingFaceClassification(text: string): Promise<{ label: stri
   const apiKey = cfg.HUGGINGFACE_API_KEY;
   if (!apiKey) return null;
   try {
-    const candidateLabels = ["phishing", "fake banking alert", "job scam", "delivery scam", "lottery scam", "safe message"];
-    const resp = await fetch(`https://api-inference.huggingface.co/models/${cfg.HUGGINGFACE_MODEL}`, {
+    const candidateLabels = [
+      "phishing", "fake banking alert", "job scam", "delivery scam",
+      "lottery scam", "government impersonation scam", "malware threat",
+      "financial fraud", "identity theft", "safe message",
+    ];
+    const resp = await fetch(`https://router.huggingface.co/hf-inference/models/${cfg.HUGGINGFACE_MODEL}`, {
       method: "POST",
       headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({ inputs: text.slice(0, 500), parameters: { candidate_labels: candidateLabels } }),
       signal: AbortSignal.timeout(8000),
     });
-    const data = await resp.json() as { labels?: string[]; scores?: number[] };
-    if (data.labels && data.scores) {
+    const data = await resp.json() as
+      | { labels?: string[]; scores?: number[] }
+      | Array<{ label: string; score: number }>;
+    if (Array.isArray(data) && data.length > 0) {
+      return { label: data[0].label, score: data[0].score };
+    }
+    if (!Array.isArray(data) && data.labels && data.scores) {
       return { label: data.labels[0], score: data.scores[0] };
     }
     return null;
